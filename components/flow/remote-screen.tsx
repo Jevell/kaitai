@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Camera,
@@ -24,7 +24,7 @@ import { ClipboardPanel } from '@/components/flow/remote-tools/clipboard-panel'
 import { CodingPanel } from '@/components/flow/remote-tools/coding-panel'
 import { ResearchPanel } from '@/components/flow/remote-tools/research-panel'
 import { VideoPanel } from '@/components/flow/remote-tools/video-panel'
-import { APP_IDS, APP_NAMES, regionName, type AppId } from '@/lib/data'
+import { APP_IDS, APP_NAMES, regionName, type AppId, type RegionId } from '@/lib/data'
 import { isRestarting, useHydrated, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
@@ -115,6 +115,43 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
   )
 }
 
+const BASE_LATENCY: Record<RegionId, number> = { jp: 42, my: 58, de: 168, uk: 152, us: 176 }
+
+function ConnectionBadge({ region, restarting, label }: { region: RegionId; restarting: boolean; label: string }) {
+  const base = BASE_LATENCY[region]
+  const [ms, setMs] = useState(base)
+
+  useEffect(() => {
+    if (restarting) return
+    const timer = setInterval(() => {
+      const jitter = Math.round((Math.random() - 0.5) * base * 0.16)
+      setMs(Math.max(8, base + jitter))
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [base, restarting])
+
+  const slow = ms >= 150
+  const tone = restarting || slow ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success'
+  const dot = restarting || slow ? 'bg-warning' : 'bg-success'
+
+  return (
+    <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium', tone)}>
+      <span className={cn('size-1.5 rounded-full', restarting && 'animate-pulse', dot)} aria-hidden="true" />
+      {label}
+      {!restarting && (
+        <>
+          <span aria-hidden="true" className="opacity-40">
+            |
+          </span>
+          <span className="font-mono tabular-nums" aria-label={`${ms} ms`}>
+            {ms} ms
+          </span>
+        </>
+      )}
+    </span>
+  )
+}
+
 const tabs = [
   { id: 'clipboard', icon: ClipboardPaste },
   { id: 'coding', icon: Code2 },
@@ -174,15 +211,11 @@ export function RemoteScreen() {
             <p className="text-xs text-muted-foreground">{region}</p>
           </div>
         </div>
-        <span
-          className={cn(
-            'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium',
-            restarting ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success',
-          )}
-        >
-          <span className={cn('size-1.5 rounded-full', restarting ? 'animate-pulse bg-warning' : 'bg-success')} aria-hidden="true" />
-          {restarting ? d.restarting : d.connected}
-        </span>
+        <ConnectionBadge
+          region={s.workstation.region}
+          restarting={restarting}
+          label={restarting ? d.restarting : d.connected}
+        />
       </div>
 
       <div className="grid gap-6 lg:h-[calc(100dvh-13rem)] lg:min-h-[520px] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)]">
