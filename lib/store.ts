@@ -27,7 +27,7 @@ export type Ticket = {
   createdAt: number
 }
 
-export type OrderKind = 'new' | 'renewDevice' | 'renewAccount'
+export type OrderKind = 'new' | 'renewDevice' | 'renewAccount' | 'addonBridge'
 
 export type OrderRecord = {
   id: string
@@ -85,6 +85,20 @@ export type Purchase = {
   paidAt: number | null
 }
 
+export type Clip = { id: string; text: string; createdAt: number; sentAt: number | null }
+
+export type Bridge = {
+  active: boolean
+  activatedAt: number | null
+  configured: boolean
+  host: string
+  port: string
+  username: string
+  projects: string[]
+}
+
+export const MAX_CLIPS = 8
+
 export type State = {
   lang: Lang
   user: { name: string; email: string } | null
@@ -105,6 +119,12 @@ export type State = {
   accountMonthsAdded: number
   orders: OrderRecord[]
   tickets: Ticket[]
+  clips: Clip[]
+  github: string | null
+  repos: string[]
+  googleDocs: string | null
+  drives: { gdrive: string | null; dropbox: string | null }
+  bridge: Bridge
 }
 
 const STORAGE_KEY = 'kaitai-demo-v1'
@@ -129,6 +149,12 @@ const initialState: State = {
   accountMonthsAdded: 0,
   orders: [],
   tickets: [],
+  clips: [],
+  github: null,
+  repos: [],
+  googleDocs: null,
+  drives: { gdrive: null, dropbox: null },
+  bridge: { active: false, activatedAt: null, configured: false, host: '', port: '22', username: '', projects: [] },
 }
 
 // 重啟實際約需 5–10 分鐘；此處縮短為數秒，方便預覽時看到狀態切換。
@@ -317,6 +343,41 @@ export const actions = {
         ...s.tickets,
       ],
     })),
+  addClip: (text: string) =>
+    update((s) => {
+      const value = text.trim()
+      if (!value || s.clips.length >= MAX_CLIPS) return {}
+      return { clips: [{ id: newId(), text: value, createdAt: Date.now(), sentAt: null }, ...s.clips] }
+    }),
+  removeClip: (id: string) => update((s) => ({ clips: s.clips.filter((c) => c.id !== id) })),
+  sendClip: (id: string) =>
+    update((s) => ({ clips: s.clips.map((c) => (c.id === id ? { ...c, sentAt: Date.now() } : c)) })),
+  connectGithub: () => update((s) => ({ github: s.user?.name || 'demo' })),
+  disconnectGithub: () => update(() => ({ github: null, repos: [] })),
+  addRepo: (repo: string) => update((s) => (s.repos.includes(repo) ? {} : { repos: [...s.repos, repo] })),
+  removeRepo: (repo: string) => update((s) => ({ repos: s.repos.filter((r) => r !== repo) })),
+  connectGoogleDocs: () => update((s) => ({ googleDocs: s.user?.email || 'demo@example.com' })),
+  disconnectGoogleDocs: () => update(() => ({ googleDocs: null })),
+  connectDrive: (kind: 'gdrive' | 'dropbox') =>
+    update((s) => ({ drives: { ...s.drives, [kind]: s.user?.email || 'demo@example.com' } })),
+  disconnectDrive: (kind: 'gdrive' | 'dropbox') => update((s) => ({ drives: { ...s.drives, [kind]: null } })),
+  activateBridge: (total: number) =>
+    update((s) => {
+      if (!s.workstation || s.bridge.active) return {}
+      const record: OrderRecord = {
+        id: `KT-${newId().toUpperCase()}`,
+        kind: 'addonBridge',
+        method: s.purchase?.method ?? 'card',
+        total,
+        createdAt: Date.now(),
+        region: s.workstation.region,
+        term: null,
+        plan: null,
+      }
+      return { bridge: { ...s.bridge, active: true, activatedAt: Date.now() }, orders: [...s.orders, record] }
+    }),
+  saveBridge: (config: Pick<Bridge, 'host' | 'port' | 'username' | 'projects'>) =>
+    update((s) => ({ bridge: { ...s.bridge, ...config, configured: true } })),
   setDraft: (patch: Partial<Draft>) =>
     update((s) => ({
       draft: { app: s.preferredApp, task: '', expected: '', ...s.draft, ...patch },

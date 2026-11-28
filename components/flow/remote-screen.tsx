@@ -6,20 +6,26 @@ import {
   ArrowLeft,
   Camera,
   ChevronLeft,
-  CircleCheck,
   ClipboardPaste,
-  FileUp,
+  Clapperboard,
+  Code2,
+  FlaskConical,
   House,
   LoaderCircle,
   Maximize2,
+  MonitorCog,
   Send,
 } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { AppIcon, EmptyState, btnOutline, btnPrimary, inputClass } from '@/components/site/ui'
-import { ExpiryText, useNow } from '@/components/console/shell'
-import { useRouter } from 'next/navigation'
+import { AppIcon, EmptyState, btnOutline } from '@/components/site/ui'
+import { useNow } from '@/components/console/shell'
+import { BridgePanel } from '@/components/flow/remote-tools/bridge-panel'
+import { ClipboardPanel } from '@/components/flow/remote-tools/clipboard-panel'
+import { CodingPanel } from '@/components/flow/remote-tools/coding-panel'
+import { ResearchPanel } from '@/components/flow/remote-tools/research-panel'
+import { VideoPanel } from '@/components/flow/remote-tools/video-panel'
 import { APP_IDS, APP_NAMES, regionName, type AppId } from '@/lib/data'
-import { actions, deviceExpiry, isRestarting, useHydrated, useStore, useT } from '@/lib/store'
+import { isRestarting, useHydrated, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
 function PhoneScreen({ restarting }: { restarting: boolean }) {
@@ -109,232 +115,13 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
   )
 }
 
-function WorkflowsPanel() {
-  const { t } = useT()
-  const d = t.dash.remote.workflows
-  const s = useStore()
-  const router = useRouter()
-
-  return (
-    <div className="flex flex-col gap-4">
-      <h3 className="font-semibold">{d.title}</h3>
-      {s.workflows.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-input p-5 text-sm">
-          <p className="font-medium">{d.empty}</p>
-          <p className="mt-1 text-muted-foreground">{d.emptyDesc}</p>
-        </div>
-      ) : (
-        <ul className="flex flex-col gap-2.5">
-          {s.workflows.slice(0, 6).map((w) => (
-            <li key={w.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
-              <AppIcon app={w.app} className="size-9 shrink-0 rounded-lg text-sm" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{w.task || APP_NAMES[w.app]}</p>
-                <p className="truncate text-xs text-muted-foreground">{APP_NAMES[w.app]}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  actions.resumeWorkflow(w)
-                  router.push('/workflow')
-                }}
-                className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium transition hover:bg-muted"
-              >
-                {d.resume}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <button
-        type="button"
-        onClick={() => {
-          actions.startNewWorkflow(s.apps[0] ?? 'claude')
-          router.push('/workflow')
-        }}
-        className={cn(btnOutline, 'self-start')}
-      >
-        {d.create}
-      </button>
-    </div>
-  )
-}
-
-function ClipboardPanel() {
-  const { t } = useT()
-  const d = t.dash.remote.clipboard
-  const [text, setText] = useState('')
-  const [history, setHistory] = useState<string[]>([])
-  const [sent, setSent] = useState(false)
-
-  function send() {
-    const value = text.trim()
-    if (!value) return
-    setHistory((h) => [value, ...h].slice(0, 5))
-    setText('')
-    setSent(true)
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h3 className="font-semibold">{d.title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{d.desc}</p>
-      </div>
-      <label htmlFor="clipboard-text" className="sr-only">
-        {d.title}
-      </label>
-      <textarea
-        id="clipboard-text"
-        value={text}
-        rows={5}
-        onChange={(e) => {
-          setText(e.target.value)
-          setSent(false)
-        }}
-        placeholder={d.placeholder}
-        className={cn(inputClass, 'h-auto min-h-32 resize-y py-2.5 leading-relaxed')}
-      />
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={send} disabled={!text.trim()} className={cn(btnPrimary, 'disabled:opacity-50')}>
-          <ClipboardPaste aria-hidden="true" />
-          {d.send}
-        </button>
-        {sent && (
-          <span role="status" className="inline-flex items-center gap-1.5 text-sm text-success">
-            <CircleCheck className="size-4" aria-hidden="true" />
-            {d.sent}
-          </span>
-        )}
-      </div>
-      <div>
-        <h4 className="mb-2 text-sm font-medium">{d.history}</h4>
-        {history.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{d.historyEmpty}</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {history.map((h, i) => (
-              <li key={`${i}-${h}`} className="truncate rounded-lg bg-muted/70 px-3 py-2 text-sm">
-                {h}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function formatSize(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
-
-function FilesPanel() {
-  const { t } = useT()
-  const d = t.dash.remote.files
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [files, setFiles] = useState<{ name: string; size: number }[]>([])
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <h3 className="font-semibold">{d.title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{d.desc}</p>
-      </div>
-      <input
-        ref={inputRef}
-        type="file"
-        multiple
-        className="sr-only"
-        tabIndex={-1}
-        aria-label={d.pick}
-        onChange={(e) => {
-          const picked = Array.from(e.target.files ?? []).map((f) => ({ name: f.name, size: f.size }))
-          setFiles((prev) => [...picked, ...prev].slice(0, 8))
-          e.target.value = ''
-        }}
-      />
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-input p-6 text-sm transition hover:border-primary hover:bg-primary/5"
-      >
-        <FileUp className="size-6 text-primary" aria-hidden="true" />
-        <span className="font-medium">{d.pick}</span>
-        <span className="text-xs text-muted-foreground">{d.hint}</span>
-      </button>
-      <div>
-        <h4 className="mb-2 text-sm font-medium">{d.list}</h4>
-        {files.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{d.empty}</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {files.map((f, i) => (
-              <li key={`${i}-${f.name}`} className="flex items-center justify-between gap-3 rounded-lg bg-muted/70 px-3 py-2 text-sm">
-                <span className="min-w-0 truncate">{f.name}</span>
-                <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                  {formatSize(f.size)}
-                  <span className="text-success">{d.done}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function DevicePanel({ restarting, now }: { restarting: boolean; now: number }) {
-  const { t, lang } = useT()
-  const d = t.dash.remote.device
-  const s = useStore()
-  const region = regionName(s.workstation?.region, lang)
-  const name = s.deviceName ?? t.dash.device.defaultName(region)
-  const expiry = deviceExpiry(s) ?? now
-
-  return (
-    <div className="flex flex-col gap-4">
-      <h3 className="font-semibold">{d.title}</h3>
-      <dl className="flex flex-col divide-y divide-border rounded-xl border border-border text-sm">
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <dt className="text-muted-foreground">{d.name}</dt>
-          <dd className="truncate font-medium">{name}</dd>
-        </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <dt className="text-muted-foreground">{d.region}</dt>
-          <dd className="font-medium">{region}</dd>
-        </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <dt className="text-muted-foreground">{d.network}</dt>
-          <dd className="font-medium">{d.networkValue(region)}</dd>
-        </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <dt className="text-muted-foreground">{d.status}</dt>
-          <dd>
-            <span
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
-                restarting ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success',
-              )}
-            >
-              <span className={cn('size-1.5 rounded-full', restarting ? 'animate-pulse bg-warning' : 'bg-success')} aria-hidden="true" />
-              {restarting ? t.dash.device.statuses.restarting : t.dash.device.statuses.online}
-            </span>
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <dt className="text-muted-foreground">{d.expires}</dt>
-          <dd className="text-right">
-            <ExpiryText expiresAt={expiry} now={now} />
-          </dd>
-        </div>
-      </dl>
-    </div>
-  )
-}
+const tabs = [
+  { id: 'clipboard', icon: ClipboardPaste },
+  { id: 'coding', icon: Code2 },
+  { id: 'research', icon: FlaskConical },
+  { id: 'video', icon: Clapperboard },
+  { id: 'bridge', icon: MonitorCog },
+] as const
 
 export function RemoteScreen() {
   const { t, lang } = useT()
@@ -396,9 +183,9 @@ export function RemoteScreen() {
         </span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <section aria-label={d.title} className="flex flex-col overflow-hidden rounded-3xl bg-foreground">
-          <div ref={stageRef} className="flex flex-1 items-center justify-center bg-foreground p-6 md:p-10">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+        <section aria-label={d.title} className="flex flex-col overflow-hidden rounded-2xl bg-foreground lg:sticky lg:top-6">
+          <div ref={stageRef} className="flex flex-1 items-center justify-center bg-foreground p-6 md:p-8">
             <PhoneScreen key={screenKey} restarting={restarting} />
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-white/10 px-4 py-3.5">
@@ -424,25 +211,30 @@ export function RemoteScreen() {
           </div>
         </section>
 
-        <aside className="rounded-3xl border border-border bg-card p-4 md:p-5">
-          <Tabs defaultValue="workflows" className="gap-5">
-            <TabsList className="grid h-auto w-full grid-cols-4">
-              <TabsTrigger value="workflows" className="py-2">{d.tabs.workflows}</TabsTrigger>
-              <TabsTrigger value="clipboard" className="py-2">{d.tabs.clipboard}</TabsTrigger>
-              <TabsTrigger value="files" className="py-2">{d.tabs.files}</TabsTrigger>
-              <TabsTrigger value="device" className="py-2">{d.tabs.device}</TabsTrigger>
+        <aside className="min-w-0 rounded-2xl border border-border bg-card p-4 md:p-5">
+          <Tabs defaultValue="clipboard" className="gap-5">
+            <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto">
+              {tabs.map(({ id, icon: Icon }) => (
+                <TabsTrigger key={id} value={id} className="h-9 flex-1 px-3">
+                  <Icon aria-hidden="true" />
+                  {d.tabs[id]}
+                </TabsTrigger>
+              ))}
             </TabsList>
-            <TabsContent value="workflows">
-              <WorkflowsPanel />
-            </TabsContent>
             <TabsContent value="clipboard">
               <ClipboardPanel />
             </TabsContent>
-            <TabsContent value="files">
-              <FilesPanel />
+            <TabsContent value="coding">
+              <CodingPanel />
             </TabsContent>
-            <TabsContent value="device">
-              <DevicePanel restarting={restarting} now={now} />
+            <TabsContent value="research">
+              <ResearchPanel />
+            </TabsContent>
+            <TabsContent value="video">
+              <VideoPanel />
+            </TabsContent>
+            <TabsContent value="bridge">
+              <BridgePanel />
             </TabsContent>
           </Tabs>
         </aside>

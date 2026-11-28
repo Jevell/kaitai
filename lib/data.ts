@@ -39,6 +39,13 @@ export function deviceTotal(monthly: number, term: RentalTerm) {
   return Math.round(monthly * months * (term === 'quarter' ? QUARTER_DISCOUNT : 1))
 }
 
+// 桌面橋接獨立加購（示例價格，美元／月），按設備剩餘天數折算
+export const BRIDGE_MONTHLY = 29
+
+export function bridgePrice(daysLeft: number) {
+  return Math.max(1, Math.ceil((BRIDGE_MONTHLY * Math.max(daysLeft, 0)) / 30))
+}
+
 export const PAYMENT_METHODS = ['wechat', 'alipay', 'card', 'paypal'] as const
 
 export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]
