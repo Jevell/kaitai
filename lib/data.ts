@@ -39,7 +39,7 @@ export function deviceTotal(monthly: number, term: RentalTerm) {
   return Math.round(monthly * months * (term === 'quarter' ? QUARTER_DISCOUNT : 1))
 }
 
-// 桌面橋接獨立加購（示例價格，美元／月），按設備剩餘天數折算
+// 主機橋接獨立加購（示例價格，美元／月），按設備剩餘天數折算
 export const BRIDGE_MONTHLY = 29
 
 export function bridgePrice(daysLeft: number) {

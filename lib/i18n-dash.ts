@@ -96,7 +96,7 @@ export const dashZh = {
     amount: '金額',
     date: '時間',
     method: '付款方式',
-    kinds: { new: '新購工作站', renewDevice: '設備續費', renewAccount: '帳戶續費', addonBridge: '桌面橋接開通' },
+    kinds: { new: '新購工作站', renewDevice: '設備續費', renewAccount: '帳戶續費', addonBridge: '主機橋接開通' },
     detail: (region: string, term: string, plan: string) =>
       [region, term, plan].filter(Boolean).join(' · '),
     empty: '還沒有購買記錄',
@@ -201,7 +201,7 @@ export const dashZh = {
     restarting: '設備重啟中',
     restartingDesc: '預計需要 5–10 分鐘，完成後會自動恢復連線。',
     toolbar: { home: '主畫面', shot: '截圖', fullscreen: '全螢幕' },
-    tabs: { clipboard: '剪貼簿', coding: '編碼', research: '科研協作', video: '影片剪輯', bridge: '桌面橋接' },
+    tabs: { clipboard: '剪貼簿', coding: '編碼', research: '科研協作', video: '影片剪輯', bridge: '主機橋接' },
     common: {
       connect: '連接',
       disconnect: '解除綁定',
@@ -289,8 +289,7 @@ export const dashZh = {
       tip: '大檔案請先在本機上傳到網盤，再讓 AI 處理，速度會比逐個傳到設備更快。',
     },
     bridge: {
-      name: '桌面橋接',
-      nameEn: 'Desktop Bridge',
+      name: '主機橋接',
       tagline: '讓 AI 透過 MCP 直接操作你自己的電腦',
       desc: '開通後，Claude 等 AI 應用會把指令經 MCP 安全地送到你授權的電腦與專案目錄，直接讀寫檔案、執行命令，不必再手動搬運內容。',
       features: ['AI 直接在你電腦的專案目錄內讀寫檔案', '透過 SSH 執行命令，結果即時回傳給 AI', '只開放你授權的目錄，隨時可以撤銷'],
@@ -300,7 +299,7 @@ export const dashZh = {
       remaining: (n: number) => `設備剩餘 ${n} 天`,
       activate: (price: string) => `開通 · ${price}`,
       dialog: {
-        title: '開通桌面橋接',
+        title: '開通主機橋接',
         desc: '費用按設備剩餘時間折算，一次付清。',
         rate: '標準價格',
         days: '設備剩餘',
@@ -648,7 +647,6 @@ export const dashEn: DashDict = {
     },
     bridge: {
       name: 'Desktop Bridge',
-      nameEn: 'Desktop Bridge',
       tagline: 'Let the AI operate your own computer through MCP',
       desc: 'Once activated, AI apps such as Claude send commands over MCP to the computer and project folders you authorize, reading and writing files and running commands without manual copy and paste.',
       features: ['The AI reads and writes files inside your project folders', 'Runs commands over SSH and returns results to the AI instantly', 'Only the folders you authorize are exposed, and you can revoke anytime'],
