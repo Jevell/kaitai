@@ -79,11 +79,11 @@ export function DeviceView() {
       <ConsoleHeading title={d.title} desc={d.desc} />
 
       <section className="overflow-hidden rounded-xl border border-border bg-card">
-        <div className="flex items-center gap-3.5 px-5 py-5 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-4 px-5 py-5 sm:px-6">
           <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <MonitorSmartphone className="size-5" aria-hidden="true" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-48">
             {editing ? (
               <form
                 onSubmit={(e) => {
@@ -132,7 +132,7 @@ export function DeviceView() {
             <p className="mt-0.5 text-sm text-muted-foreground">{d.spec(region)}</p>
             {editing && <p className="mt-1 text-xs text-muted-foreground">{d.nameHint}</p>}
           </div>
-          <div className="ml-auto flex shrink-0 flex-wrap justify-end gap-2">
+          <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:justify-end">
             {restarting ? (
               <button type="button" disabled title={d.openDisabled} className={flatPrimary}>
                 {d.open}

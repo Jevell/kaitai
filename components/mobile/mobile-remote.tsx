@@ -1,10 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   Camera,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clapperboard,
   ClipboardPaste,
   Code2,
@@ -13,14 +15,11 @@ import {
   LoaderCircle,
   Lock,
   LockKeyhole,
-  Maximize2,
-  Minimize2,
   MonitorCog,
   ShieldAlert,
   Wrench,
   X,
 } from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useNow } from '@/components/console/shell'
 import { ConnectionBadge, PhoneScreen } from '@/components/flow/remote-screen'
 import { BridgePanel } from '@/components/flow/remote-tools/bridge-panel'
@@ -43,6 +42,8 @@ const tabs = [
   { id: 'video', icon: Clapperboard },
   { id: 'bridge', icon: MonitorCog },
 ] as const
+
+type ToolId = (typeof tabs)[number]['id']
 
 const safeTop = 'pt-[max(0.75rem,env(safe-area-inset-top))]'
 const safeBottom = 'pb-[max(0.75rem,env(safe-area-inset-bottom))]'
@@ -183,85 +184,56 @@ function Remote({ name, region, regionId, onLock }: { name: string; region: stri
   const s = useStore()
   const now = useNow()
   const restarting = isRestarting(s, now)
-  const rootRef = useRef<HTMLDivElement>(null)
   const [screenKey, setScreenKey] = useState(0)
   const [shot, setShot] = useState(false)
-  const [immersive, setImmersive] = useState(false)
   const [sheet, setSheet] = useState(false)
+  const [tool, setTool] = useState<ToolId | null>(null)
 
-  const toggleImmersive = useCallback(() => {
-    setImmersive((on) => {
-      const next = !on
-      if (next) rootRef.current?.requestFullscreen?.().catch(() => {})
-      else if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
-      return next
-    })
-  }, [])
-
-  useEffect(() => {
-    function sync() {
-      if (!document.fullscreenElement) setImmersive(false)
-    }
-    document.addEventListener('fullscreenchange', sync)
-    return () => document.removeEventListener('fullscreenchange', sync)
-  }, [])
+  function closeSheet() {
+    setSheet(false)
+    setTool(null)
+  }
 
   useEffect(() => {
     if (!sheet) return
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setSheet(false)
+      if (e.key !== 'Escape') return
+      if (tool) setTool(null)
+      else closeSheet()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [sheet])
+  }, [sheet, tool])
 
   return (
-    <div ref={rootRef} className="flex h-dvh flex-col overflow-hidden bg-foreground text-white">
-      {!immersive && (
-        <header className={cn('flex shrink-0 items-center justify-between gap-3 px-4 pb-2', safeTop)}>
-          <div className="min-w-0">
-            <h1 className="truncate text-base font-semibold leading-tight">{name}</h1>
-            <p className="text-xs text-white/60">{region}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <ConnectionBadge
-              region={regionId}
-              restarting={restarting}
-              label={restarting ? d.restarting : d.connected}
-            />
-            <button
-              type="button"
-              onClick={onLock}
-              aria-label={m.lock}
-              className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 outline-none transition active:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/60"
-            >
-              <Lock className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </header>
-      )}
-
-      <section
-        aria-label={m.screen}
-        className={cn('relative flex min-h-0 flex-1 items-center justify-center px-3', immersive && safeTop)}
-      >
-        <PhoneScreen key={screenKey} restarting={restarting} variant="bare" />
-        {immersive && (
+    <div className="flex h-dvh flex-col overflow-hidden bg-foreground text-white">
+      <header className={cn('flex shrink-0 items-center justify-between gap-3 px-4 pb-2', safeTop)}>
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-semibold leading-tight">{name}</h1>
+          <p className="text-xs text-white/60">{region}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <ConnectionBadge
+            region={regionId}
+            restarting={restarting}
+            label={restarting ? d.restarting : d.connected}
+          />
           <button
             type="button"
-            onClick={toggleImmersive}
-            className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] inline-flex h-9 items-center gap-1.5 rounded-full bg-black/50 px-3 text-xs font-medium backdrop-blur"
+            onClick={onLock}
+            aria-label={m.lock}
+            className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 outline-none transition active:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/60"
           >
-            <Minimize2 className="size-3.5" aria-hidden="true" />
-            {m.exitImmersive}
+            <Lock className="size-4" aria-hidden="true" />
           </button>
-        )}
+        </div>
+      </header>
+
+      <section aria-label={m.screen} className="relative flex min-h-0 flex-1 items-center justify-center px-3">
+        <PhoneScreen key={screenKey} restarting={restarting} variant="bare" />
       </section>
 
-      <nav
-        aria-label={d.title}
-        className={cn('flex shrink-0 items-center gap-1 px-3 pt-2', safeBottom, immersive && 'pb-[max(0.5rem,env(safe-area-inset-bottom))]')}
-      >
+      <nav aria-label={d.title} className={cn('flex shrink-0 items-center gap-1 px-3 pt-2', safeBottom)}>
         <button type="button" onClick={() => setScreenKey((k) => k + 1)} className={barButton}>
           <House className="size-5" aria-hidden="true" />
           {d.toolbar.home}
@@ -276,10 +248,6 @@ function Remote({ name, region, regionId, onLock }: { name: string; region: stri
         >
           {shot ? <Check className="size-5 text-[#6ee7a0]" aria-hidden="true" /> : <Camera className="size-5" aria-hidden="true" />}
           <span aria-live="polite">{shot ? t.dash.common.saved : d.toolbar.shot}</span>
-        </button>
-        <button type="button" onClick={toggleImmersive} aria-pressed={immersive} className={barButton}>
-          {immersive ? <Minimize2 className="size-5" aria-hidden="true" /> : <Maximize2 className="size-5" aria-hidden="true" />}
-          {d.toolbar.fullscreen}
         </button>
         <button
           type="button"
@@ -297,7 +265,7 @@ function Remote({ name, region, regionId, onLock }: { name: string; region: stri
           <button
             type="button"
             aria-label={t.dash.common.close}
-            onClick={() => setSheet(false)}
+            onClick={closeSheet}
             className="absolute inset-0 bg-black/60"
           />
           <div
@@ -306,49 +274,61 @@ function Remote({ name, region, regionId, onLock }: { name: string; region: stri
             aria-label={m.toolsTitle}
             className="relative flex max-h-[88dvh] min-h-[60dvh] flex-col rounded-t-3xl bg-card text-foreground shadow-2xl"
           >
-            <div className="flex shrink-0 items-center justify-between px-5 pb-1 pt-4">
-              <div>
-                <h2 className="text-base font-semibold">{m.toolsTitle}</h2>
-                <p className="text-xs text-muted-foreground">{m.toolsDesc}</p>
-              </div>
+            <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2 pt-4">
+              {tool ? (
+                <button
+                  type="button"
+                  onClick={() => setTool(null)}
+                  aria-label={m.toolsBack}
+                  className="-ml-1 inline-flex h-10 min-w-0 items-center gap-1 rounded-full pl-1 pr-3 text-base font-semibold outline-none transition active:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <ChevronLeft className="size-5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{d.tabs[tool]}</span>
+                </button>
+              ) : (
+                <div className="min-w-0 pl-1">
+                  <h2 className="text-base font-semibold">{m.toolsTitle}</h2>
+                  <p className="text-xs text-muted-foreground">{m.toolsDesc}</p>
+                </div>
+              )}
               <button
                 type="button"
-                onClick={() => setSheet(false)}
+                onClick={closeSheet}
                 aria-label={t.dash.common.close}
-                className="inline-flex size-10 items-center justify-center rounded-full bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             </div>
-            <Tabs defaultValue="clipboard" className="min-h-0 flex-1 gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
-              <div className="-mx-4 shrink-0 overflow-x-auto px-4 [scrollbar-width:none]">
-                <TabsList className="flex h-auto w-max min-w-full justify-start gap-1">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-1">
+              {tool === null ? (
+                <ul className="grid gap-2">
                   {tabs.map(({ id, icon: Icon }) => (
-                    <TabsTrigger key={id} value={id} className="h-11 shrink-0 px-3.5 text-sm">
-                      <Icon aria-hidden="true" />
-                      {d.tabs[id]}
-                    </TabsTrigger>
+                    <li key={id}>
+                      <button
+                        type="button"
+                        onClick={() => setTool(id)}
+                        className="flex h-16 w-full items-center gap-3 rounded-2xl border border-border bg-card px-3 text-left outline-none transition active:scale-[0.98] active:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                          <Icon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="flex-1 text-base font-medium">{d.tabs[id]}</span>
+                        <ChevronRight className="size-5 text-muted-foreground" aria-hidden="true" />
+                      </button>
+                    </li>
                   ))}
-                </TabsList>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                <TabsContent value="clipboard">
-                  <ClipboardPanel />
-                </TabsContent>
-                <TabsContent value="coding">
-                  <CodingPanel />
-                </TabsContent>
-                <TabsContent value="research">
-                  <ResearchPanel />
-                </TabsContent>
-                <TabsContent value="video">
-                  <VideoPanel />
-                </TabsContent>
-                <TabsContent value="bridge">
-                  <BridgePanel />
-                </TabsContent>
-              </div>
-            </Tabs>
+                </ul>
+              ) : (
+                <>
+                  {tool === 'clipboard' && <ClipboardPanel />}
+                  {tool === 'coding' && <CodingPanel />}
+                  {tool === 'research' && <ResearchPanel />}
+                  {tool === 'video' && <VideoPanel />}
+                  {tool === 'bridge' && <BridgePanel />}
+                </>
+              )}
+            </div>
           </div>
         </div>
       )}
