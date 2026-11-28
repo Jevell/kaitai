@@ -131,7 +131,7 @@ const zh = {
     features: [
       { title: '網路隔離', body: '不同客戶的工作站網路彼此隔離。' },
       { title: '主機綁定', body: '授權的開發主機只連到你自己的工作站。' },
-      { title: '固定環境', body: '換一台電腦登入，回到同一台工作站。' },
+      { title: '隨時使用', body: '隨時可通過 PC 端或移動端對工作站進行操控。' },
     ],
   },
   pricing: {
@@ -200,7 +200,7 @@ const zh = {
           kicker: '專屬設備',
           title: '一人一台的 iOS 裝置',
           body: '每台工作站都是一台專屬 iOS 裝置，只供你使用，環境與設定會一直保留。',
-          tags: ['一人一台', '固定環境', '遠端畫面'],
+          tags: ['一人一台', '隨時使用', '遠端畫面'],
         },
         {
           id: 'network',
@@ -275,7 +275,7 @@ const zh = {
         { title: '網路隔離', body: '不同客戶的工作站網路彼此隔離。' },
         { title: '主機綁定', body: '授權的開發主機只連到你的工作站。' },
         { title: '自己的 AI 帳號', body: 'Claude、Gemini 使用你自己的帳號與訂閱。' },
-        { title: '固定環境', body: '換一台電腦登入，回到同一台工作站。' },
+        { title: '隨時使用', body: '隨時可通過 PC 端或移動端對工作站進行操控。' },
       ],
     },
     pricing: {
@@ -602,7 +602,7 @@ const en: Dict = {
     features: [
       { title: 'Isolated networks', body: 'Workstation networks are isolated between customers.' },
       { title: 'Linked machine', body: 'Your authorised machine connects only to your workstation.' },
-      { title: 'A setup that stays', body: 'Sign in from another computer and return to the same workstation.' },
+      { title: 'Use it anytime', body: 'Control your workstation anytime from desktop or mobile.' },
     ],
   },
   pricing: {
