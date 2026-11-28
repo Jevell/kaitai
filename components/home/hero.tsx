@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { useT } from '@/lib/store'
-import { btnOutline, btnPrimary } from '@/components/site/ui'
+import { btnPrimary } from '@/components/site/ui'
 import { HeroStage } from './hero-stage'
 import { Reveal } from './motion'
 
@@ -41,10 +41,7 @@ export function Hero() {
           <Link href="/choose" className={btnPrimary}>
             {t.hero.primary}
             <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-          <a href="#workflows" className={btnOutline}>
-            {t.hero.secondary}
-          </a>
+                </Link>
         </Reveal>
         <Reveal delay={300} className="mt-4">
           <p className="text-xs text-muted-foreground">{t.home.ctaNote}</p>
