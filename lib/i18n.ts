@@ -288,7 +288,7 @@ const zh = {
     },
     specs: {
       eyebrow: '每台都包含',
-      title: '固定環境，隨時回來',
+      title: '固定環境，隨時使用',
       items: [
         { title: '專屬 iOS 裝置', body: '一人一台，不與其他客戶共用。' },
         { title: '當地行動網路', body: '使用設備所在地的行動網路。' },
