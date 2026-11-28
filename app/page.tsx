@@ -1,5 +1,5 @@
 import { Hero } from '@/components/home/hero'
-import { Workflows } from '@/components/home/workflows'
+import { UseCases } from '@/components/home/use-cases'
 import { Steps } from '@/components/home/steps'
 import { Orbit } from '@/components/home/orbit'
 import { Regions } from '@/components/home/regions'
@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <Workflows />
+      <UseCases />
       <Steps />
       <Orbit />
       <Regions />

@@ -13,7 +13,7 @@ const notoTC = Noto_Sans_TC({ weight: ['400', '500', '700'], variable: '--font-n
 export const metadata: Metadata = {
   title: '開台 KaiTai — 你的專屬遠端 AI 工作站',
   description:
-    '在固定的工作環境裡，用 Claude 寫程式、用 Gemini 整理研究。專屬 iOS 裝置與當地行動網路，美國、英國、德國、日本、馬來西亞。',
+    '在安全的環境中註冊並獨立管理自己的 AI 服務賬號，使用 Claude、Antigravity、Codex 等工具。專屬 iOS 裝置與當地行動網路。',
   generator: 'v0.app',
   icons: { icon: '/icon.svg' },
 }

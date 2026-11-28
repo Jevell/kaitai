@@ -177,6 +177,40 @@
   }
 }
 
+@utility animate-uc-progress {
+  animation: uc-progress linear forwards;
+}
+
+@utility animate-uc-travel {
+  animation: uc-travel 1.8s ease-in-out infinite;
+}
+
+@keyframes uc-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes uc-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 0.5rem);
+    opacity: 0;
+  }
+}
+
 @keyframes caret-blink {
   50% {
     opacity: 0;

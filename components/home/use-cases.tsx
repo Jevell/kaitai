@@ -1,0 +1,155 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { Cloud, Code2, FileText, Laptop, MessagesSquare, Monitor, type LucideIcon } from 'lucide-react'
+import { useT } from '@/lib/store'
+import { cn } from '@/lib/utils'
+import { Reveal, SectionTitle, useInView } from './motion'
+
+const icons: Record<string, LucideIcon> = {
+  code: Code2,
+  write: FileText,
+  research: MessagesSquare,
+  media: Cloud,
+  local: Laptop,
+}
+
+const AUTO_MS = 5000
+
+export function UseCases() {
+  const { t } = useT()
+  const u = t.useCases
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const [ref, inView] = useInView<HTMLDivElement>(0.3)
+
+  useEffect(() => {
+    if (!auto || !inView) return
+    const id = window.setTimeout(() => setActive((i) => (i + 1) % u.items.length), AUTO_MS)
+    return () => window.clearTimeout(id)
+  }, [active, auto, inView, u.items.length])
+
+  const item = u.items[active]
+  const Icon = icons[item.id] ?? Code2
+
+  return (
+    <section id="workflows" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-24 md:px-6 md:py-32">
+      <SectionTitle eyebrow={u.eyebrow} titleA={u.title} desc={u.intro} />
+
+      <div ref={ref} className="mt-14 grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Reveal>
+          <div className="mb-3 grid grid-cols-[1fr_auto] px-4 text-xs font-medium text-muted-foreground">
+            <span>{u.wantLabel}</span>
+            <span>{u.howLabel}</span>
+          </div>
+          <div role="tablist" aria-orientation="vertical" aria-label={u.eyebrow} className="flex flex-col gap-2">
+            {u.items.map((it, i) => {
+              const ItIcon = icons[it.id] ?? Code2
+              const selected = i === active
+              return (
+                <button
+                  key={it.id}
+                  type="button"
+                  role="tab"
+                  id={`uc-tab-${it.id}`}
+                  aria-selected={selected}
+                  aria-controls="uc-panel"
+                  onClick={() => {
+                    setActive(i)
+                    setAuto(false)
+                  }}
+                  className={cn(
+                    'group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300',
+                    selected
+                      ? 'border-primary/40 bg-card shadow-[0_10px_30px_-12px_rgba(37,99,235,0.35)]'
+                      : 'border-border bg-card/60 hover:border-foreground/20 hover:bg-card',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300',
+                      selected ? 'bg-foreground text-background' : 'bg-secondary text-muted-foreground group-hover:text-foreground',
+                    )}
+                  >
+                    <ItIcon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className={cn('flex-1 font-medium', selected ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground')}>
+                    {it.title}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs text-muted-foreground">{it.source}</span>
+                  {selected && auto && inView && (
+                    <span
+                      key={`bar-${active}`}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary animate-uc-progress"
+                      style={{ animationDuration: `${AUTO_MS}ms` }}
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div
+            id="uc-panel"
+            role="tabpanel"
+            aria-labelledby={`uc-tab-${item.id}`}
+            className="relative h-full overflow-hidden rounded-3xl border border-border bg-card p-6 md:p-8"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
+
+            <div key={item.id} className="relative flex h-full flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
+              <div className="flex items-center justify-between gap-3 py-4 md:py-6">
+                <Node icon={Icon} label={u.connectVia} value={item.source} />
+                <div aria-hidden="true" className="relative mx-1 h-px flex-1 overflow-hidden">
+                  <span className="absolute inset-0 border-t border-dashed border-primary/40" />
+                  <span className="absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-primary animate-uc-travel" />
+                </div>
+                <Node icon={Monitor} label="KaiTai" value={u.workstation} dark />
+              </div>
+
+              <h3 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{item.title}</h3>
+              <p className="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.body}</p>
+
+              <ol className="mt-auto grid gap-2 pt-8 sm:grid-cols-3">
+                {item.steps.map((step, i) => (
+                  <li
+                    key={step}
+                    className="flex items-center gap-2.5 rounded-xl border border-border bg-background/80 px-3 py-2.5 text-sm text-foreground animate-in fade-in slide-in-from-bottom-1 fill-mode-both"
+                    style={{ animationDelay: `${200 + i * 140}ms`, animationDuration: '450ms' }}
+                  >
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-[11px] text-primary">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function Node({ icon: Icon, label, value, dark }: { icon: LucideIcon; label: string; value: string; dark?: boolean }) {
+  return (
+    <div
+      className={cn(
+        'flex min-w-0 items-center gap-3 rounded-2xl border px-3 py-2.5 md:px-4 md:py-3',
+        dark ? 'border-foreground bg-foreground text-background' : 'border-border bg-background text-foreground',
+      )}
+    >
+      <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-xl', dark ? 'bg-background/10' : 'bg-secondary')}>
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      <div className="min-w-0">
+        <p className={cn('text-[11px]', dark ? 'text-background/60' : 'text-muted-foreground')}>{label}</p>
+        <p className="truncate text-sm font-medium">{value}</p>
+      </div>
+    </div>
+  )
+}
