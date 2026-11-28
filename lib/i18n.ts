@@ -181,8 +181,8 @@ const zh = {
     },
     how: {
       eyebrow: '三步開通',
-      titleA: '從選購到第一個',
-      titleB: '工作流',
+      titleA: '快速上手，',
+      titleB: '直接使用',
       desc: '不用自己架設環境，選好地區、配好應用，就能開始。',
     },
     orbit: {
