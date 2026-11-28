@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { Card, btnPrimary } from '@/components/site/ui'
+import { ReceiptText } from 'lucide-react'
+import { EmptyPanel, emptyActionClass } from '@/components/console/empty-panel'
 import { ConsoleHeading, useDateFormat, usd } from '@/components/console/shell'
 import { CLAUDE_PLANS, regionName } from '@/lib/data'
 import { orderRecords, useStore, useT } from '@/lib/store'
@@ -17,13 +18,16 @@ export function OrdersView() {
     return (
       <>
         <ConsoleHeading title={d.title} desc={d.desc} />
-        <Card className="flex flex-col items-start gap-3 py-10">
-          <h2 className="text-lg font-semibold">{d.empty}</h2>
-          <p className="text-muted-foreground">{d.emptyDesc}</p>
-          <Link href="/choose" className={btnPrimary}>
-            {d.buy}
-          </Link>
-        </Card>
+        <EmptyPanel
+          icon={ReceiptText}
+          title={d.empty}
+          desc={d.emptyDesc}
+          action={
+            <Link href="/choose" className={emptyActionClass}>
+              {d.buy}
+            </Link>
+          }
+        />
       </>
     )
   }

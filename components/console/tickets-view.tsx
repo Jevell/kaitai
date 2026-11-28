@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Ticket } from 'lucide-react'
+import { EmptyPanel, emptyActionClass } from '@/components/console/empty-panel'
 import { Card, btnPrimary } from '@/components/site/ui'
 import { ConsoleHeading, useDateFormat } from '@/components/console/shell'
 import { TicketDialog } from '@/components/console/ticket-dialog'
@@ -33,11 +34,17 @@ export function TicketsView() {
       <ConsoleHeading title={d.title} desc={d.desc} action={s.tickets.length > 0 ? createButton : undefined} />
 
       {s.tickets.length === 0 ? (
-        <Card className="flex flex-col items-start gap-3 py-10">
-          <h2 className="text-lg font-semibold">{d.empty}</h2>
-          <p className="max-w-xl leading-relaxed text-muted-foreground">{d.emptyDesc}</p>
-          {createButton}
-        </Card>
+        <EmptyPanel
+          icon={Ticket}
+          title={d.empty}
+          desc={d.emptyDesc}
+          action={
+            <button type="button" onClick={() => setOpen(true)} className={emptyActionClass}>
+              <Plus className="size-4" aria-hidden="true" />
+              {d.create}
+            </button>
+          }
+        />
       ) : (
         <ul className="flex flex-col gap-4">
           {s.tickets.map((tk) => (

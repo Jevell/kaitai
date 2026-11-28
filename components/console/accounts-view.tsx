@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { AppIcon, Card, btnOutline, btnPrimary } from '@/components/site/ui'
+import { KeyRound } from 'lucide-react'
+import { EmptyPanel, emptyActionClass } from '@/components/console/empty-panel'
+import { AppIcon, Card, btnOutline } from '@/components/site/ui'
 import { ConsoleHeading, ExpiryText, useNow } from '@/components/console/shell'
 import { RenewAccountDialog } from '@/components/console/renew-dialogs'
 import { APP_NAMES, CLAUDE_PLANS, regionName } from '@/lib/data'
@@ -24,13 +26,16 @@ export function AccountsView() {
       <ConsoleHeading title={d.title} desc={d.desc} />
 
       {accounts.length === 0 ? (
-        <Card className="flex flex-col items-start gap-3 py-10">
-          <h2 className="text-lg font-semibold">{d.empty}</h2>
-          <p className="max-w-xl leading-relaxed text-muted-foreground">{d.emptyDesc}</p>
-          <Link href="/choose" className={btnPrimary}>
-            {d.buy}
-          </Link>
-        </Card>
+        <EmptyPanel
+          icon={KeyRound}
+          title={d.empty}
+          desc={d.emptyDesc}
+          action={
+            <Link href="/choose" className={emptyActionClass}>
+              {d.buy}
+            </Link>
+          }
+        />
       ) : (
         <ul className="flex flex-col gap-4">
           {accounts.map((a) => {

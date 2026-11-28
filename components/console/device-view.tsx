@@ -13,7 +13,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { EmptyState, inputClass } from '@/components/site/ui'
+import { inputClass } from '@/components/site/ui'
+import { EmptyPanel, emptyActionClass } from '@/components/console/empty-panel'
 import { ConsoleHeading, ExpiryText, useNow } from '@/components/console/shell'
 import { RenewDeviceDialog } from '@/components/console/renew-dialogs'
 import { TicketDialog } from '@/components/console/ticket-dialog'
@@ -40,7 +41,21 @@ export function DeviceView() {
   const [draft, setDraft] = useState('')
 
   if (!s.workstation) {
-    return <EmptyState title={t.ws.empty} desc={t.ws.emptyDesc} href="/choose" cta={t.hero.primary} />
+    return (
+      <>
+        <ConsoleHeading title={d.title} desc={d.desc} />
+        <EmptyPanel
+          icon={MonitorSmartphone}
+          title={t.ws.empty}
+          desc={t.ws.emptyDesc}
+          action={
+            <Link href="/choose" className={emptyActionClass}>
+              {t.hero.primary}
+            </Link>
+          }
+        />
+      </>
+    )
   }
 
   const region = regionName(s.workstation.region, lang)
@@ -116,6 +131,23 @@ export function DeviceView() {
             <p className="mt-0.5 text-sm text-muted-foreground">{d.spec(region)}</p>
             {editing && <p className="mt-1 text-xs text-muted-foreground">{d.nameHint}</p>}
           </div>
+          <div className="ml-auto flex shrink-0 flex-wrap justify-end gap-2">
+            {restarting ? (
+              <button type="button" disabled title={d.openDisabled} className={flatPrimary}>
+                {d.open}
+              </button>
+            ) : (
+              <Link href="/remote" className={flatPrimary}>
+                {d.open}
+              </Link>
+            )}
+            <button type="button" disabled={restarting} onClick={() => setRestartOpen(true)} className={flatOutline}>
+              {d.restart}
+            </button>
+            <button type="button" onClick={() => setFaultOpen(true)} className={flatOutline}>
+              {d.fault}
+            </button>
+          </div>
         </div>
 
         <dl className="grid divide-y divide-border border-t border-border text-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -163,23 +195,6 @@ export function DeviceView() {
           </p>
         )}
 
-        <div className="flex flex-wrap gap-2 border-t border-border bg-muted/40 px-5 py-4 sm:px-6">
-          {restarting ? (
-            <button type="button" disabled title={d.openDisabled} className={flatPrimary}>
-              {d.open}
-            </button>
-          ) : (
-            <Link href="/remote" className={flatPrimary}>
-              {d.open}
-            </Link>
-          )}
-          <button type="button" disabled={restarting} onClick={() => setRestartOpen(true)} className={flatOutline}>
-            {d.restart}
-          </button>
-          <button type="button" onClick={() => setFaultOpen(true)} className={flatOutline}>
-            {d.fault}
-          </button>
-        </div>
       </section>
 
       <RenewDeviceDialog open={renewOpen} onOpenChange={setRenewOpen} />
