@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Headset, Languages, MonitorSmartphone } from 'lucide-react'
 import { actions, useHydrated, useStore, useT } from '@/lib/store'
@@ -13,6 +14,7 @@ const pillLink =
 
 export function SiteHeader() {
   const { t } = useT()
+  const pathname = usePathname()
   const { user } = useStore()
   const hydrated = useHydrated()
   const [scrolled, setScrolled] = useState(false)
@@ -24,6 +26,8 @@ export function SiteHeader() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  if (pathname.startsWith('/m')) return null
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 md:px-6">

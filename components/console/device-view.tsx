@@ -16,6 +16,7 @@ import {
 import { inputClass } from '@/components/site/ui'
 import { EmptyPanel, emptyActionClass } from '@/components/console/empty-panel'
 import { ConsoleHeading, ExpiryText, useNow } from '@/components/console/shell'
+import { MobileAccess } from '@/components/console/mobile-access'
 import { RenewDeviceDialog } from '@/components/console/renew-dialogs'
 import { TicketDialog } from '@/components/console/ticket-dialog'
 import { regionName } from '@/lib/data'
@@ -196,6 +197,8 @@ export function DeviceView() {
         )}
 
       </section>
+
+      <MobileAccess />
 
       <RenewDeviceDialog open={renewOpen} onOpenChange={setRenewOpen} />
       <TicketDialog open={faultOpen} onOpenChange={setFaultOpen} preset="fault" />

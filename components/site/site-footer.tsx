@@ -1,11 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useT } from '@/lib/store'
 import { LogoMark } from './logo'
 
 export function SiteFooter() {
   const { t } = useT()
+  const pathname = usePathname()
+  if (pathname.startsWith('/m')) return null
   return (
     <footer className="mt-auto border-t border-border bg-card">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 md:px-6">

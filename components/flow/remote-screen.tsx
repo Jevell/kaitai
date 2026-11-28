@@ -28,15 +28,62 @@ import { APP_IDS, APP_NAMES, regionName, type AppId, type RegionId } from '@/lib
 import { isRestarting, useHydrated, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
-function PhoneScreen({ restarting }: { restarting: boolean }) {
+function HomeBar({ onHome }: { onHome: () => void }) {
+  const { t } = useT()
+  const startY = useRef<number | null>(null)
+
+  return (
+    <button
+      type="button"
+      aria-label={t.remote.home}
+      onClick={onHome}
+      onPointerDown={(e) => {
+        startY.current = e.clientY
+      }}
+      onPointerUp={(e) => {
+        if (startY.current !== null && startY.current - e.clientY > 24) onHome()
+        startY.current = null
+      }}
+      onPointerCancel={() => {
+        startY.current = null
+      }}
+      className="mx-auto flex h-7 w-44 shrink-0 touch-none items-center justify-center outline-none"
+    >
+      <span className="h-1 w-28 rounded-full bg-foreground/80" aria-hidden="true" />
+    </button>
+  )
+}
+
+export function PhoneScreen({
+  restarting,
+  variant = 'framed',
+  apps,
+}: {
+  restarting: boolean
+  variant?: 'framed' | 'bare'
+  apps?: AppId[]
+}) {
   const { t } = useT()
   const s = useStore()
   const [open, setOpen] = useState<AppId | null>(null)
   const last = s.workflows.find((w) => w.app === open)
+  const readyApps = apps ?? s.apps
 
   return (
-    <div className="aspect-[9/18.6] h-full max-h-[820px] max-w-full rounded-[2.5rem] bg-white/10 p-2.5 ring-1 ring-white/15">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[2.2rem] bg-[#f3f5fa]">
+    <div
+      className={cn(
+        'bg-white/10 ring-1 ring-white/15',
+        variant === 'bare'
+          ? 'h-full w-full max-w-[430px] rounded-[2rem] p-1.5'
+          : 'aspect-[9/18.6] h-full max-h-[820px] max-w-full rounded-[2.5rem] p-2.5',
+      )}
+    >
+      <div
+        className={cn(
+          'relative flex h-full flex-col overflow-hidden bg-[#f3f5fa] text-foreground',
+          variant === 'bare' ? 'rounded-[1.65rem]' : 'rounded-[2.2rem]',
+        )}
+      >
         <div className="flex items-center justify-between px-6 pb-2 pt-4 font-mono text-[11px] text-foreground">
           <span>9:41</span>
           <span className="h-5 w-20 rounded-full bg-foreground" aria-hidden="true" />
@@ -74,12 +121,15 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
                 <Send className="size-3.5" />
               </span>
             </div>
+            <div className="bg-card pb-1">
+              <HomeBar onHome={() => setOpen(null)} />
+            </div>
           </div>
         ) : (
           <div className="flex flex-1 flex-col justify-between p-4">
             <ul className="grid grid-cols-4 gap-x-2 gap-y-4">
               {APP_IDS.map((app) => {
-                const ready = s.apps.includes(app)
+                const ready = readyApps.includes(app)
                 return (
                   <li key={app}>
                     <button
@@ -96,7 +146,7 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
                 )
               })}
             </ul>
-            <div className="mx-auto h-1 w-28 rounded-full bg-foreground/80" aria-hidden="true" />
+            <HomeBar onHome={() => setOpen(null)} />
           </div>
         )}
 
@@ -117,7 +167,7 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
 
 const BASE_LATENCY: Record<RegionId, number> = { jp: 42, my: 58, de: 168, uk: 152, us: 176 }
 
-function ConnectionBadge({ region, restarting, label }: { region: RegionId; restarting: boolean; label: string }) {
+export function ConnectionBadge({ region, restarting, label }: { region: RegionId; restarting: boolean; label: string }) {
   const base = BASE_LATENCY[region]
   const [ms, setMs] = useState(base)
 
