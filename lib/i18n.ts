@@ -66,6 +66,8 @@ const zh = {
     howLabel: '怎麼開始',
     workstation: '遠端工作站',
     connectVia: '連接',
+    working: '處理中',
+    resultLabel: '得到結果',
     items: [
       {
         id: 'code',
@@ -73,6 +75,7 @@ const zh = {
         source: 'GitHub',
         body: '連接 GitHub 倉庫，讓 AI 幫你讀懂代碼、修改文件、運行測試。',
         steps: ['讀懂代碼', '修改文件', '運行測試'],
+        result: '測試全部通過',
       },
       {
         id: 'write',
@@ -80,6 +83,7 @@ const zh = {
         source: 'Google Docs',
         body: '連接 Google Docs，在同一份文檔裡起草、潤色和修改。',
         steps: ['起草', '潤色', '修改'],
+        result: '定稿已完成',
       },
       {
         id: 'research',
@@ -87,6 +91,7 @@ const zh = {
         source: 'AI 應用',
         body: '打開 AI 應用，直接提問或貼入參考資料，再通過追問梳理要點、比較不同觀點。',
         steps: ['提問或貼入資料', '追問梳理要點', '比較不同觀點'],
+        result: '要點對照整理好',
       },
       {
         id: 'media',
@@ -94,6 +99,7 @@ const zh = {
         source: 'Google Drive / Dropbox',
         body: '連接 Google Drive 或 Dropbox，選取雲盤裡的素材，在工作站上編輯處理。',
         steps: ['連接雲盤', '選取素材', '編輯處理'],
+        result: '成品已導出',
       },
       {
         id: 'local',
@@ -101,6 +107,7 @@ const zh = {
         source: '目標電腦',
         body: '連接目標電腦，直接操作。',
         steps: ['連接目標電腦', '打開原有項目', '修改文件'],
+        result: '修改已同步',
       },
     ],
   },
@@ -525,6 +532,8 @@ const en: Dict = {
     howLabel: 'How to start',
     workstation: 'Remote workstation',
     connectVia: 'Connect',
+    working: 'Working',
+    resultLabel: 'Result',
     items: [
       {
         id: 'code',
@@ -532,6 +541,7 @@ const en: Dict = {
         source: 'GitHub',
         body: 'Connect a GitHub repository so AI can help you understand code, edit files, and run tests.',
         steps: ['Understand code', 'Edit files', 'Run tests'],
+        result: 'All tests passed',
       },
       {
         id: 'write',
@@ -539,6 +549,7 @@ const en: Dict = {
         source: 'Google Docs',
         body: 'Connect Google Docs to draft, polish, and revise in the same document.',
         steps: ['Draft', 'Polish', 'Revise'],
+        result: 'Final draft ready',
       },
       {
         id: 'research',
@@ -546,6 +557,7 @@ const en: Dict = {
         source: 'AI app',
         body: 'Open an AI app, ask directly or paste in reference material, then follow up to pull out key points and compare viewpoints.',
         steps: ['Ask or paste material', 'Follow up on key points', 'Compare viewpoints'],
+        result: 'Key points compared',
       },
       {
         id: 'media',
@@ -553,6 +565,7 @@ const en: Dict = {
         source: 'Google Drive / Dropbox',
         body: 'Connect Google Drive or Dropbox, pick assets from your cloud storage, and edit them on the workstation.',
         steps: ['Connect storage', 'Pick assets', 'Edit'],
+        result: 'Export ready',
       },
       {
         id: 'local',
@@ -560,6 +573,7 @@ const en: Dict = {
         source: 'Target computer',
         body: 'Connect the target computer and operate on it directly.',
         steps: ['Connect computer', 'Open the project', 'Edit files'],
+        result: 'Changes synced',
       },
     ],
   },

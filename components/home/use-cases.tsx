@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Cloud, Code2, FileText, Laptop, MessagesSquare, Monitor, type LucideIcon } from 'lucide-react'
+import { Cloud, CircleCheck, Code2, FileText, Laptop, Loader2, MessagesSquare, Monitor, type LucideIcon } from 'lucide-react'
 import { useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { Reveal, SectionTitle, useInView } from './motion'
@@ -101,13 +101,18 @@ export function UseCases() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
 
             <div key={item.id} className="relative flex h-full flex-col animate-in fade-in slide-in-from-bottom-2 duration-500">
-              <div className="flex items-center justify-between gap-3 py-4 md:py-6">
-                <Node icon={Icon} label={u.connectVia} value={item.source} />
-                <div aria-hidden="true" className="relative mx-1 h-px flex-1 overflow-hidden">
-                  <span className="absolute inset-0 border-t border-dashed border-primary/40" />
-                  <span className="absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-primary animate-uc-travel" />
-                </div>
-                <Node icon={Monitor} label="KaiTai" value={u.workstation} dark />
+              <div className="flex items-start justify-between gap-1 py-4 md:gap-2 md:py-6">
+                <Node icon={Monitor} label="KaiTai" value={u.workstation} variant="workstation" />
+                <Connector />
+                <Node icon={Icon} label={u.connectVia} value={item.source} variant="source" workingLabel={u.working} />
+                <Connector delay={900} />
+                <Node
+                  icon={CircleCheck}
+                  label={u.resultLabel}
+                  value={item.result}
+                  variant="result"
+                  appearDelay={1500}
+                />
               </div>
 
               <h3 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{item.title}</h3>
@@ -135,21 +140,83 @@ export function UseCases() {
   )
 }
 
-function Node({ icon: Icon, label, value, dark }: { icon: LucideIcon; label: string; value: string; dark?: boolean }) {
+function Connector({ delay = 0 }: { delay?: number }) {
+  return (
+    <div aria-hidden="true" className="relative mt-6 h-px min-w-4 flex-1 overflow-hidden">
+      <span className="absolute inset-0 border-t border-dashed border-primary/40" />
+      <span
+        className="absolute top-1/2 size-2 -translate-y-1/2 rounded-full bg-primary animate-uc-travel"
+        style={{ animationDelay: `${delay}ms` }}
+      />
+    </div>
+  )
+}
+
+type NodeVariant = 'workstation' | 'source' | 'result'
+
+function Node({
+  icon: Icon,
+  label,
+  value,
+  variant,
+  workingLabel,
+  appearDelay,
+}: {
+  icon: LucideIcon
+  label: string
+  value: string
+  variant: NodeVariant
+  workingLabel?: string
+  appearDelay?: number
+}) {
+  const tile = {
+    workstation: 'border-foreground bg-foreground text-background',
+    source: 'border-primary/40 bg-background text-foreground',
+    result: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600',
+  }[variant]
+
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center gap-3 rounded-2xl border px-3 py-2.5 md:px-4 md:py-3',
-        dark ? 'border-foreground bg-foreground text-background' : 'border-border bg-background text-foreground',
+        'flex w-[5.5rem] shrink-0 flex-col items-center gap-2 text-center md:w-28',
+        appearDelay !== undefined && 'animate-in fade-in zoom-in-90 duration-500 fill-mode-both',
       )}
+      style={appearDelay !== undefined ? { animationDelay: `${appearDelay}ms` } : undefined}
     >
-      <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-xl', dark ? 'bg-background/10' : 'bg-secondary')}>
-        <Icon className="size-4" aria-hidden="true" />
-      </span>
-      <div className="min-w-0">
-        <p className={cn('text-[11px]', dark ? 'text-background/60' : 'text-muted-foreground')}>{label}</p>
-        <p className="truncate text-sm font-medium">{value}</p>
+      <div className="relative">
+        {variant === 'source' && (
+          <span aria-hidden="true" className="absolute inset-0 rounded-2xl border-2 border-primary/40 animate-ping" />
+        )}
+        <span className={cn('relative flex size-12 items-center justify-center rounded-2xl border', tile)}>
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        {variant === 'source' && (
+          <span
+            aria-hidden="true"
+            className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm"
+          >
+            <Loader2 className="size-3 animate-spin" />
+          </span>
+        )}
       </div>
+      <div className="min-w-0">
+        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p className="text-balance text-sm font-medium leading-snug text-foreground">{value}</p>
+      </div>
+      {variant === 'source' && workingLabel && (
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">
+          <span aria-hidden="true" className="flex items-center gap-0.5">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="size-1 rounded-full bg-primary animate-bounce"
+                style={{ animationDelay: `${i * 150}ms` }}
+              />
+            ))}
+          </span>
+          {workingLabel}
+        </p>
+      )}
     </div>
   )
 }
