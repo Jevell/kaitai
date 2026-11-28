@@ -77,7 +77,7 @@ export function Workstations() {
             <Link href="/remote" className={btnPrimary}>
               {t.ws.remote}
             </Link>
-            <Link href="/apps" className={btnOutline}>
+            <Link href="/choose" className={btnOutline}>
               {t.ws.manage}
             </Link>
           </div>

@@ -39,6 +39,10 @@ export function deviceTotal(monthly: number, term: RentalTerm) {
   return Math.round(monthly * months * (term === 'quarter' ? QUARTER_DISCOUNT : 1))
 }
 
+export const PAYMENT_METHODS = ['wechat', 'alipay', 'card', 'paypal'] as const
+
+export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]
+
 export const APP_IDS: AppId[] = ['claude', 'gemini']
 
 export const APP_NAMES: Record<AppId, string> = {

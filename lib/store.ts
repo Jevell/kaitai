@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { dictionaries, type Lang } from './i18n'
-import type { AppId, RegionId } from './data'
+import type { AppId, ClaudePlanId, PaymentMethodId, RegionId, RentalTerm } from './data'
 
 export type HostStatus = 'none' | 'connected' | 'offline' | 'disconnected'
 
@@ -30,10 +30,31 @@ export type Draft = {
   expected: string
 }
 
+export type OrderConfig = {
+  term: RentalTerm
+  needMember: boolean
+  plan: ClaudePlanId
+}
+
+export type Purchase = {
+  id: string
+  email: string
+  method: PaymentMethodId
+  region: RegionId
+  term: RentalTerm
+  needMember: boolean
+  plan: ClaudePlanId
+  total: number
+  createdAt: number
+  paidAt: number | null
+}
+
 export type State = {
   lang: Lang
   user: { name: string; email: string } | null
   region: RegionId | null
+  order: OrderConfig
+  purchase: Purchase | null
   preferredApp: AppId
   workstation: { region: RegionId; createdAt: number } | null
   apps: AppId[]
@@ -50,6 +71,8 @@ const initialState: State = {
   lang: 'zh',
   user: null,
   region: null,
+  order: { term: 'month', needMember: false, plan: 'pro' },
+  purchase: null,
   preferredApp: 'claude',
   workstation: null,
   apps: [],
@@ -130,15 +153,34 @@ export const actions = {
   signOut: () => update(() => ({ user: null })),
   setRegion: (region: RegionId) => update(() => ({ region })),
   setPreferredApp: (preferredApp: AppId) => update(() => ({ preferredApp })),
-  confirmWorkstation: () =>
-    update((s) =>
-      s.region ? { workstation: { region: s.region, createdAt: s.workstation?.createdAt ?? Date.now() } } : {},
-    ),
-  saveApps: (apps: AppId[]) =>
+  setOrder: (patch: Partial<OrderConfig>) => update((s) => ({ order: { ...s.order, ...patch } })),
+  placeOrder: (input: Pick<Purchase, 'email' | 'method' | 'region' | 'total'>) =>
+    update((s) => ({
+      purchase: {
+        ...input,
+        id: `KT-${newId().toUpperCase()}`,
+        term: s.order.term,
+        needMember: s.order.needMember,
+        plan: s.order.plan,
+        createdAt: Date.now(),
+        paidAt: null,
+      },
+    })),
+  setPurchaseMethod: (method: PaymentMethodId) =>
+    update((s) => (s.purchase && !s.purchase.paidAt ? { purchase: { ...s.purchase, method } } : {})),
+  completePurchase: () =>
     update((s) => {
-      const app = apps.includes(s.preferredApp) ? s.preferredApp : apps[0]
-      const draft = s.draft && apps.includes(s.draft.app) ? s.draft : { app, task: '', expected: '' }
-      return { apps, draft }
+      if (!s.purchase || s.purchase.paidAt) return {}
+      const now = Date.now()
+      const apps: AppId[] = s.purchase.needMember ? ['claude'] : ['claude', 'gemini']
+      return {
+        purchase: { ...s.purchase, paidAt: now },
+        region: s.purchase.region,
+        workstation: { region: s.purchase.region, createdAt: now },
+        apps,
+        preferredApp: apps[0],
+        draft: { app: apps[0], task: '', expected: '' },
+      }
     }),
   setDraft: (patch: Partial<Draft>) =>
     update((s) => ({

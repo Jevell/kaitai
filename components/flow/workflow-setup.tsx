@@ -36,7 +36,7 @@ function WorkflowSetupInner() {
   const [error, setError] = useState('')
 
   if (!s.apps.length) {
-    return <EmptyState title={t.workflow.noApps} desc={t.apps.desc} href="/apps" cta={t.workflow.toApps} />
+    return <EmptyState title={t.workflow.noApps} desc={t.choose.desc} href="/choose" cta={t.workflow.toApps} />
   }
 
   const app: AppId = s.draft && s.apps.includes(s.draft.app) ? s.draft.app : s.apps[0]
