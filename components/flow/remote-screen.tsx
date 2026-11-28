@@ -35,7 +35,7 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
   const last = s.workflows.find((w) => w.app === open)
 
   return (
-    <div className="aspect-[9/19.4] h-full max-h-[680px] rounded-[2.75rem] bg-white/10 p-3 ring-1 ring-white/15">
+    <div className="aspect-[9/18.6] h-full max-h-[820px] max-w-full rounded-[2.5rem] bg-white/10 p-2.5 ring-1 ring-white/15">
       <div className="relative flex h-full flex-col overflow-hidden rounded-[2.2rem] bg-[#f3f5fa]">
         <div className="flex items-center justify-between px-6 pb-2 pt-4 font-mono text-[11px] text-foreground">
           <span>9:41</span>
@@ -196,7 +196,7 @@ export function RemoteScreen() {
   const restarting = isRestarting(s, now)
 
   const toolButton =
-    'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-sm text-white transition hover:bg-white/20 focus-visible:ring-3 focus-visible:ring-white/40 outline-none'
+    'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-sm text-white transition hover:bg-white/20 focus-visible:ring-3 focus-visible:ring-white/40 outline-none lg:h-auto lg:w-full lg:flex-col lg:gap-1 lg:rounded-xl lg:px-1 lg:py-2.5 lg:text-[11px]'
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-6 md:py-8">
@@ -219,17 +219,20 @@ export function RemoteScreen() {
       </div>
 
       <div className="grid gap-6 lg:h-[calc(100dvh-13rem)] lg:min-h-[520px] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)]">
-        <section aria-label={d.title} className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-foreground">
+        <section
+          aria-label={d.title}
+          className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-foreground lg:flex-row"
+        >
           <div
             ref={stageRef}
-            className="flex h-[560px] min-h-0 items-center justify-center bg-foreground p-5 lg:h-auto lg:flex-1"
+            className="order-1 flex h-[560px] min-h-0 items-center justify-center bg-foreground p-4 lg:order-2 lg:h-auto lg:flex-1 lg:p-3"
           >
             <PhoneScreen key={screenKey} restarting={restarting} />
           </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 border-t border-white/10 px-4 py-3.5">
+          <div className="order-2 flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-white/10 px-4 py-3 lg:order-1 lg:w-[76px] lg:flex-col lg:justify-center lg:gap-3 lg:border-r lg:border-t-0 lg:px-2 lg:py-4">
             <button type="button" onClick={() => setScreenKey((k) => k + 1)} className={toolButton}>
-              <House className="size-4" aria-hidden="true" />
-              {d.toolbar.home}
+              <House className="size-5" aria-hidden="true" />
+              <span>{d.toolbar.home}</span>
             </button>
             <button
               type="button"
@@ -239,12 +242,12 @@ export function RemoteScreen() {
               }}
               className={toolButton}
             >
-              <Camera className="size-4" aria-hidden="true" />
-              {shot ? t.dash.common.saved : d.toolbar.shot}
+              <Camera className="size-5" aria-hidden="true" />
+              <span>{shot ? t.dash.common.saved : d.toolbar.shot}</span>
             </button>
             <button type="button" onClick={() => stageRef.current?.requestFullscreen?.()} className={toolButton}>
-              <Maximize2 className="size-4" aria-hidden="true" />
-              {d.toolbar.fullscreen}
+              <Maximize2 className="size-5" aria-hidden="true" />
+              <span>{d.toolbar.fullscreen}</span>
             </button>
           </div>
         </section>
