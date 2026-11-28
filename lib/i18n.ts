@@ -61,7 +61,7 @@ const zh = {
   useCases: {
     eyebrow: '使用場景',
     title: '如何通過遠端工作站使用 AI？',
-    intro: '按任務選擇連接方式，繼續用你熟悉的工具寫代碼、改稿、做研究或處理素材。',
+    intro: '按任務選擇連接方式，用熟悉的方法寫代碼、改稿、研究或處理素材。',
     wantLabel: '我想做什麼',
     howLabel: '怎麼開始',
     workstation: '遠端工作站',
