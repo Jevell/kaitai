@@ -13,6 +13,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { inputClass } from '@/components/site/ui'
 import { flatOutline, flatPrimary, useCopy } from '@/components/flow/remote-tools/shared'
 import { actions, useHydrated, useStore, useT } from '@/lib/store'
@@ -105,6 +112,7 @@ export function MobileAccess({ deviceId }: { deviceId: string }) {
   const s = useStore()
   const hydrated = useHydrated()
   const { copied, copy } = useCopy()
+  const [open, setOpen] = useState(false)
   const [changing, setChanging] = useState(false)
   const [disableOpen, setDisableOpen] = useState(false)
   const [notice, setNotice] = useState(false)
@@ -126,29 +134,48 @@ export function MobileAccess({ deviceId }: { deviceId: string }) {
   }
 
   return (
-    <section className="border-t border-border" aria-labelledby="mobile-access-title">
-      <div className="flex items-start gap-3.5 px-5 pb-4 pt-5 sm:px-6">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <Smartphone className="size-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 id="mobile-access-title" className="text-base font-semibold sm:text-lg">
-              {m.title}
-            </h2>
-            {enabled && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
-                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-                {m.enabled}
-              </span>
-            )}
-          </div>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
-        </div>
-      </div>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title={enabled ? m.enabled : undefined}
+        className={cn(
+          flatOutline,
+          enabled && 'border-success/40 bg-success/10 text-success hover:bg-success/15',
+        )}
+      >
+        <Smartphone aria-hidden="true" />
+        {m.title}
+        {enabled && <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />}
+        {enabled && <span className="sr-only">{m.enabled}</span>}
+      </button>
 
-      <div className="border-t border-border px-5 py-5 sm:px-6">
-        {!enabled ? (
+      <Dialog
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next)
+          if (!next) {
+            setChanging(false)
+            setNotice(false)
+            setRevealKey(false)
+          }
+        }}
+      >
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle className="flex flex-wrap items-center gap-2 text-base font-semibold">
+              {m.title}
+              {enabled && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
+                  <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                  {m.enabled}
+                </span>
+              )}
+            </DialogTitle>
+            <DialogDescription className="leading-relaxed">{m.desc}</DialogDescription>
+          </DialogHeader>
+
+          {!enabled ? (
           <KeyForm submitLabel={m.generate} onSubmit={generate} />
         ) : (
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -242,7 +269,8 @@ export function MobileAccess({ deviceId }: { deviceId: string }) {
             </div>
           </div>
         )}
-      </div>
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog open={disableOpen} onOpenChange={setDisableOpen}>
         <AlertDialogContent>
@@ -264,6 +292,6 @@ export function MobileAccess({ deviceId }: { deviceId: string }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </section>
+    </>
   )
 }

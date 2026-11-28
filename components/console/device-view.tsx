@@ -145,6 +145,7 @@ export function DeviceView() {
             <button type="button" disabled={restarting} onClick={() => setRestartOpen(true)} className={flatOutline}>
               {d.restart}
             </button>
+            <MobileAccess deviceId={deviceId(s) ?? ''} />
             <button type="button" onClick={() => setFaultOpen(true)} className={flatOutline}>
               {d.fault}
             </button>
@@ -195,8 +196,6 @@ export function DeviceView() {
             {d.restartingNote}
           </p>
         )}
-
-        <MobileAccess deviceId={deviceId(s) ?? ''} />
       </section>
 
       <RenewDeviceDialog open={renewOpen} onOpenChange={setRenewOpen} />
