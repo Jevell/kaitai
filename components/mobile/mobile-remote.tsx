@@ -383,8 +383,9 @@ export function MobileRemote() {
     )
   }
 
-  const known = s.mobile.token === token
-  const revoked = known && (!s.mobile.enabled || s.mobile.digest !== digest)
+  const access = token ? Object.values(s.mobile).find((a) => a.token === token) : undefined
+  const known = !!access
+  const revoked = !!access && (!access.enabled || access.digest !== digest)
   if (!token || !digest || !isRegionId(regionParam) || revoked) return <Invalid />
 
   const region = regionName(regionParam, lang)

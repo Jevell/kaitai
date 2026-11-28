@@ -133,7 +133,11 @@ export type State = {
   googleDocs: string | null
   drives: { gdrive: string | null; dropbox: string | null }
   bridge: Bridge
-  mobile: MobileAccess
+  mobile: Record<string, MobileAccess>
+}
+
+export function deviceId(s: Pick<State, 'workstation'>) {
+  return s.workstation ? `ws-${s.workstation.createdAt}` : null
 }
 
 const STORAGE_KEY = 'kaitai-demo-v1'
@@ -164,7 +168,7 @@ const initialState: State = {
   googleDocs: null,
   drives: { gdrive: null, dropbox: null },
   bridge: { active: false, activatedAt: null, configured: false, host: '', port: '22', username: '', projects: [] },
-  mobile: { enabled: false, token: '', digest: '', key: '', updatedAt: null },
+  mobile: {},
 }
 
 // 重啟實際約需 5–10 分鐘；此處縮短為數秒，方便預覽時看到狀態切換。
@@ -220,7 +224,15 @@ function ensureLoaded() {
   loaded = true
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (raw) state = { ...initialState, ...JSON.parse(raw) }
+    if (raw) {
+      const saved = JSON.parse(raw)
+      state = { ...initialState, ...saved }
+      // 舊版把移動端設定存成單一物件，改為依設備編號分開保存。
+      if (saved.mobile && 'enabled' in saved.mobile) {
+        const id = deviceId(state)
+        state.mobile = id && saved.mobile.token ? { [id]: saved.mobile } : {}
+      }
+    }
   } catch {
     state = initialState
   }
@@ -388,9 +400,10 @@ export const actions = {
     }),
   saveBridge: (config: Pick<Bridge, 'host' | 'port' | 'username' | 'projects'>) =>
     update((s) => ({ bridge: { ...s.bridge, ...config, configured: true } })),
-  enableMobile: (input: Pick<MobileAccess, 'token' | 'digest' | 'key'>) =>
-    update(() => ({ mobile: { ...input, enabled: true, updatedAt: Date.now() } })),
-  disableMobile: () => update((s) => ({ mobile: { ...s.mobile, enabled: false } })),
+  enableMobile: (id: string, input: Pick<MobileAccess, 'token' | 'digest' | 'key'>) =>
+    update((s) => ({ mobile: { ...s.mobile, [id]: { ...input, enabled: true, updatedAt: Date.now() } } })),
+  disableMobile: (id: string) =>
+    update((s) => (s.mobile[id] ? { mobile: { ...s.mobile, [id]: { ...s.mobile[id], enabled: false } } } : {})),
   setDraft: (patch: Partial<Draft>) =>
     update((s) => ({
       draft: { app: s.preferredApp, task: '', expected: '', ...s.draft, ...patch },

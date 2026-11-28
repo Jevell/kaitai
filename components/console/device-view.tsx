@@ -20,7 +20,7 @@ import { MobileAccess } from '@/components/console/mobile-access'
 import { RenewDeviceDialog } from '@/components/console/renew-dialogs'
 import { TicketDialog } from '@/components/console/ticket-dialog'
 import { regionName } from '@/lib/data'
-import { actions, deviceExpiry, isRestarting, useStore, useT } from '@/lib/store'
+import { actions, deviceExpiry, deviceId, isRestarting, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
 const NAME_MAX = 20
@@ -196,9 +196,8 @@ export function DeviceView() {
           </p>
         )}
 
+        <MobileAccess deviceId={deviceId(s) ?? ''} />
       </section>
-
-      <MobileAccess />
 
       <RenewDeviceDialog open={renewOpen} onOpenChange={setRenewOpen} />
       <TicketDialog open={faultOpen} onOpenChange={setFaultOpen} preset="fault" />

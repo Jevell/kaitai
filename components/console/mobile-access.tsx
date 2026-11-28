@@ -99,7 +99,7 @@ function KeyForm({
   )
 }
 
-export function MobileAccess() {
+export function MobileAccess({ deviceId }: { deviceId: string }) {
   const { t } = useT()
   const m = t.dash.mobile
   const s = useStore()
@@ -112,7 +112,7 @@ export function MobileAccess() {
 
   if (!s.workstation) return null
 
-  const access = s.mobile
+  const access = s.mobile[deviceId] ?? { enabled: false, token: '', digest: '', key: '', updatedAt: null }
   const enabled = access.enabled && !!access.token
   const url =
     enabled && hydrated ? mobileUrl(window.location.origin, access.token, s.workstation.region, access.digest) : ''
@@ -120,14 +120,14 @@ export function MobileAccess() {
   async function generate(key: string) {
     const token = newToken()
     const digest = await keyDigest(token, key)
-    actions.enableMobile({ token, digest, key })
+    actions.enableMobile(deviceId, { token, digest, key })
     setChanging(false)
     setNotice(changing)
   }
 
   return (
-    <section className="mt-6 overflow-hidden rounded-xl border border-border bg-card" aria-labelledby="mobile-access-title">
-      <div className="flex items-start gap-3.5 px-5 py-5 sm:px-6">
+    <section className="border-t border-border" aria-labelledby="mobile-access-title">
+      <div className="flex items-start gap-3.5 px-5 pb-4 pt-5 sm:px-6">
         <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Smartphone className="size-5" aria-hidden="true" />
         </span>
@@ -256,7 +256,7 @@ export function MobileAccess() {
               onClick={() => {
                 setDisableOpen(false)
                 setChanging(false)
-                actions.disableMobile()
+                actions.disableMobile(deviceId)
               }}
             >
               {m.disableConfirm}
