@@ -35,8 +35,8 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
   const last = s.workflows.find((w) => w.app === open)
 
   return (
-    <div className="w-full max-w-[320px] rounded-[2.75rem] bg-foreground p-3 shadow-[0_30px_70px_-30px_rgba(14,27,61,0.6)]">
-      <div className="relative flex aspect-[9/19] flex-col overflow-hidden rounded-[2.2rem] bg-[#f3f5fa]">
+    <div className="aspect-[9/19.4] h-full max-h-[680px] rounded-[2.75rem] bg-white/10 p-3 ring-1 ring-white/15">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[2.2rem] bg-[#f3f5fa]">
         <div className="flex items-center justify-between px-6 pb-2 pt-4 font-mono text-[11px] text-foreground">
           <span>9:41</span>
           <span className="h-5 w-20 rounded-full bg-foreground" aria-hidden="true" />
@@ -76,8 +76,8 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
             </div>
           </div>
         ) : (
-          <div className="flex flex-1 flex-col justify-between p-6">
-            <ul className="grid grid-cols-4 gap-x-3 gap-y-5">
+          <div className="flex flex-1 flex-col justify-between p-4">
+            <ul className="grid grid-cols-4 gap-x-2 gap-y-4">
               {APP_IDS.map((app) => {
                 const ready = s.apps.includes(app)
                 return (
@@ -88,7 +88,7 @@ function PhoneScreen({ restarting }: { restarting: boolean }) {
                       onClick={() => setOpen(app)}
                       className="flex w-full flex-col items-center gap-1.5 rounded-xl disabled:opacity-40"
                     >
-                      <AppIcon app={app} className="size-14 rounded-2xl text-xl" />
+                      <AppIcon app={app} className="size-11 rounded-xl text-lg" />
                       <span className="text-[11px] font-medium">{APP_NAMES[app]}</span>
                       {!ready && <span className="sr-only">{t.remote.notConfigured}</span>}
                     </button>
@@ -122,6 +122,8 @@ const tabs = [
   { id: 'video', icon: Clapperboard },
   { id: 'bridge', icon: MonitorCog },
 ] as const
+
+const panelScroll = 'min-h-0 flex-1 overflow-y-auto overscroll-contain lg:-mr-2 lg:pr-2'
 
 export function RemoteScreen() {
   const { t, lang } = useT()
@@ -183,12 +185,15 @@ export function RemoteScreen() {
         </span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
-        <section aria-label={d.title} className="flex flex-col overflow-hidden rounded-2xl bg-foreground lg:sticky lg:top-6">
-          <div ref={stageRef} className="flex flex-1 items-center justify-center bg-foreground p-6 md:p-8">
+      <div className="grid gap-6 lg:h-[calc(100dvh-13rem)] lg:min-h-[520px] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[minmax(0,1fr)]">
+        <section aria-label={d.title} className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-foreground">
+          <div
+            ref={stageRef}
+            className="flex h-[560px] min-h-0 items-center justify-center bg-foreground p-5 lg:h-auto lg:flex-1"
+          >
             <PhoneScreen key={screenKey} restarting={restarting} />
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-white/10 px-4 py-3.5">
+          <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 border-t border-white/10 px-4 py-3.5">
             <button type="button" onClick={() => setScreenKey((k) => k + 1)} className={toolButton}>
               <House className="size-4" aria-hidden="true" />
               {d.toolbar.home}
@@ -211,9 +216,9 @@ export function RemoteScreen() {
           </div>
         </section>
 
-        <aside className="min-w-0 rounded-2xl border border-border bg-card p-4 md:p-5">
-          <Tabs defaultValue="clipboard" className="gap-5">
-            <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto">
+        <aside className="flex min-h-0 min-w-0 flex-col rounded-2xl border border-border bg-card p-4 md:p-5">
+          <Tabs defaultValue="clipboard" className="h-full min-h-0 gap-4">
+            <TabsList className="flex h-auto w-full shrink-0 justify-start gap-1 overflow-x-auto">
               {tabs.map(({ id, icon: Icon }) => (
                 <TabsTrigger key={id} value={id} className="h-9 flex-1 px-3">
                   <Icon aria-hidden="true" />
@@ -221,19 +226,19 @@ export function RemoteScreen() {
                 </TabsTrigger>
               ))}
             </TabsList>
-            <TabsContent value="clipboard">
+            <TabsContent value="clipboard" className={panelScroll}>
               <ClipboardPanel />
             </TabsContent>
-            <TabsContent value="coding">
+            <TabsContent value="coding" className={panelScroll}>
               <CodingPanel />
             </TabsContent>
-            <TabsContent value="research">
+            <TabsContent value="research" className={panelScroll}>
               <ResearchPanel />
             </TabsContent>
-            <TabsContent value="video">
+            <TabsContent value="video" className={panelScroll}>
               <VideoPanel />
             </TabsContent>
-            <TabsContent value="bridge">
+            <TabsContent value="bridge" className={panelScroll}>
               <BridgePanel />
             </TabsContent>
           </Tabs>
