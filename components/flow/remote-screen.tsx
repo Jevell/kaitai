@@ -218,9 +218,9 @@ export function RemoteScreen() {
 
         <aside className="flex min-h-0 min-w-0 flex-col rounded-2xl border border-border bg-card p-4 md:p-5">
           <Tabs defaultValue="clipboard" className="h-full min-h-0 gap-4">
-            <TabsList className="flex h-auto w-full shrink-0 justify-start gap-1 overflow-x-auto">
+            <TabsList className="flex h-auto w-full shrink-0 justify-start gap-1 overflow-visible">
               {tabs.map(({ id, icon: Icon }) => (
-                <TabsTrigger key={id} value={id} className="h-9 flex-1 px-3">
+                <TabsTrigger key={id} value={id} className="h-9 min-w-0 flex-1 px-2 text-[13px] [&>span]:truncate">
                   <Icon aria-hidden="true" />
                   {d.tabs[id]}
                 </TabsTrigger>
