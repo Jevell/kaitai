@@ -472,6 +472,10 @@ const zh = {
         a: '可以用自己的帳號登入，帳號與訂閱由你自己持有，用量依各服務的方案而定。若還沒有 Claude 會員，也可以在選購時選擇「協助我註冊」，由我們協助開通 Pro、Max 5x 或 Max 20x 會員。',
       },
       {
+        q: '購買後，我會收到帳號和密碼嗎？',
+        a: '會。購買後，您將直接獲得帳號和密碼。每個帳號均與一台設備一對一綁定，本站不單獨出售帳號。您可以在其他環境中繼續使用該帳號，但更換登入環境可能會增加封號風險，建議始終在綁定設備上登入。',
+      },
+      {
         q: '費用怎麼計算？月度和季度有什麼差別？',
         a: '費用由兩部分組成：設備租用費，以及（若選擇協助註冊）Claude 會員費。設備可選月度或季度，季度租用享 15% 優惠；會員僅支援月度付費，按月扣費。選購頁會即時顯示首次應付金額，實際金額以確認訂單時的報價為準。',
       },
@@ -985,6 +989,10 @@ const en: Dict = {
       {
         q: 'Do I need my own Claude or Gemini account?',
         a: 'You can sign in with your own accounts. You keep the account and subscription, and usage depends on each service’s plan. If you don’t have a Claude membership yet, choose “Help me sign up” at checkout and we’ll help you start Pro, Max 5x, or Max 20x.',
+      },
+      {
+        q: 'Will I receive an account and password after purchase?',
+        a: 'Yes. After purchase you receive the account and password directly. Each account is bound one-to-one to a device, and we do not sell accounts separately. You can keep using the account in other environments, but changing the sign-in environment may raise the risk of a ban, so we recommend always signing in on the bound device.',
       },
       {
         q: 'How is pricing calculated, and what is the difference between monthly and quarterly?',
