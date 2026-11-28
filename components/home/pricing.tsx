@@ -170,7 +170,7 @@ export function Pricing() {
                 </div>
 
                 <div className={cn('grid transition-[grid-template-rows,opacity] duration-500 ease-out', needMember ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
-                  <div className="overflow-hidden" aria-hidden={!needMember} inert={!needMember}>
+                  <div className="-mx-2 -mb-6 overflow-hidden px-2 pb-6" aria-hidden={!needMember} inert={!needMember}>
                     <div className="mt-5 flex flex-col gap-4">
                       <div>
                         <p className="text-xs font-medium text-muted-foreground">{p.supported}</p>
