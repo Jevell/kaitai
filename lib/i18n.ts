@@ -116,7 +116,7 @@ const zh = {
     title: '開通你的 AI 工作站',
     items: [
       { title: '選購工作站。', body: '註冊或登入開台，選擇所需工作站，確認選購。' },
-      { title: '配置 AI 應用。', body: '選擇 Claude、Gemini，或同時配置兩者，登入你自己的應用帳號。' },
+      { title: '配置 AI 應用。', body: '選擇 Claude、Gemini，或同時配置兩者或其他應用，登入你自己的應用帳號。' },
       {
         title: '開始第一個工作流。',
         body: '選擇開發或研究任務。處理本機程式碼時，連接開發主機並指定目錄；整理資料時，直接在應用中加入素材。',
@@ -584,7 +584,7 @@ const en: Dict = {
       { title: 'Choose a workstation.', body: 'Sign up or sign in, choose a region, and confirm your selection.' },
       {
         title: 'Set up your AI apps.',
-        body: 'Choose Claude, Gemini, or both, then sign in with your own app accounts.',
+        body: 'Choose Claude, Gemini, both, or other apps, then sign in with your own app accounts.',
       },
       {
         title: 'Start your first workflow.',
