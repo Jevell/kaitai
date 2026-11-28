@@ -143,7 +143,37 @@ export function Pricing() {
               </div>
 
               <div>
-                <StepHead n={2} title={`${p.apps} · ${p.memberQ}`} hint={p.memberHint} />
+                <StepHead n={2} title={p.rentalQ} />
+                <div role="radiogroup" aria-label={p.rentalQ} className="mt-4 grid grid-cols-2 gap-2.5">
+                  {(['month', 'quarter'] as const).map((k) => {
+                    const on = term === k
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => setTerm(k)}
+                        className={cn(
+                          'flex items-center gap-3 rounded-2xl border-2 bg-card px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/25',
+                          on ? 'border-primary' : 'border-transparent ring-1 ring-border hover:ring-primary/40',
+                        )}
+                      >
+                        <Radio on={on} />
+                        <span className="flex-1">{k === 'month' ? p.month : p.quarter}</span>
+                        {k === 'quarter' && (
+                          <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                            {p.quarterSave}
+                          </span>
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <StepHead n={3} title={`${p.apps} · ${p.memberQ}`} hint={p.memberHint} />
                 <div role="radiogroup" aria-label={p.memberQ} className="mt-4 grid grid-cols-2 gap-2.5">
                   {[
                     { value: true, label: p.memberYes },
@@ -220,36 +250,6 @@ export function Pricing() {
                 </div>
 
                 {!needMember && <p className="mt-3 text-xs text-muted-foreground">{t.pricing.appNote}</p>}
-              </div>
-
-              <div>
-                <StepHead n={3} title={p.rentalQ} />
-                <div role="radiogroup" aria-label={p.rentalQ} className="mt-4 grid grid-cols-2 gap-2.5">
-                  {(['month', 'quarter'] as const).map((k) => {
-                    const on = term === k
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        role="radio"
-                        aria-checked={on}
-                        onClick={() => setTerm(k)}
-                        className={cn(
-                          'flex items-center gap-3 rounded-2xl border-2 bg-card px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/25',
-                          on ? 'border-primary' : 'border-transparent ring-1 ring-border hover:ring-primary/40',
-                        )}
-                      >
-                        <Radio on={on} />
-                        <span className="flex-1">{k === 'month' ? p.month : p.quarter}</span>
-                        {k === 'quarter' && (
-                          <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
-                            {p.quarterSave}
-                          </span>
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
               </div>
             </div>
 
