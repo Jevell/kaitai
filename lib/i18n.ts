@@ -367,10 +367,9 @@ const zh = {
     hide: '隱藏密碼',
     notesTitle: '購買須知',
     notes: [
-      '付款成功後，我們將在 24 小時內為你開通設備，開通後即可使用上方郵箱與密碼登入後台。',
-      '帳戶僅在購買設備後自動開通，無需另行註冊。',
-      '需一次性完成全額支付，暫不支援分期或拆分付款。',
-      '價格為示例，實際金額以結帳畫面為準。',
+      '付款成功後，將會立即根據您的登入郵箱和密碼生成後台帳戶，可以直接進行登入操作。',
+      '付款成功後，將在 24 小時內為您開通設備，您可以直接在帳戶內查看設備狀態。',
+      '租用時間會從設備開通（可使用後）開始計算。',
     ],
     notesMember: '會員註冊後的帳戶可能觸發 KYC 身分驗證，目前價格不含 KYC 費用；若觸發，可另行付費由我們協助處理。',
     methodTitle: '選擇付款方式',
@@ -958,10 +957,9 @@ const en: Dict = {
     hide: 'Hide password',
     notesTitle: 'Before you buy',
     notes: [
-      'After payment succeeds, your device is activated within 24 hours. Then sign in to the dashboard with the email and password above.',
-      'Accounts are activated automatically only after a device is purchased. There is no separate sign-up.',
-      'Payment must be completed in full in one go. Instalments and split payments are not supported.',
-      'Prices are examples. The amount shown at checkout applies.',
+      'Once payment succeeds, a dashboard account is created right away from your sign-in email and password, so you can sign in immediately.',
+      'Your device is activated within 24 hours of payment. You can check its status directly in your account.',
+      'The rental term starts counting from when the device is activated and ready to use.',
     ],
     notesMember:
       'Accounts registered for the membership may trigger KYC verification. The current price does not include KYC; if it is triggered, you can pay separately and we will handle it.',

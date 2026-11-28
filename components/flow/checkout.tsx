@@ -127,21 +127,6 @@ export function Checkout() {
             </Field>
           </Card>
 
-          <Card className="flex flex-col gap-3 border-amber-300/60 bg-amber-50/60">
-            <h2 className="flex items-center gap-2 font-semibold">
-              <Info className="size-4 text-amber-600" aria-hidden="true" />
-              {c.notesTitle}
-            </h2>
-            <ul className="flex flex-col gap-2 text-sm leading-relaxed text-foreground/80">
-              {[...c.notes, ...(needMember ? [c.notesMember] : [])].map((note) => (
-                <li key={note} className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-amber-600" />
-                  {note}
-                </li>
-              ))}
-            </ul>
-          </Card>
-
           <Card className="flex flex-col gap-4">
             <div>
               <h2 id="method-title" className="font-semibold">
@@ -190,7 +175,28 @@ export function Checkout() {
           </Card>
         </div>
 
-        <aside className="relative flex h-fit flex-col gap-5 overflow-hidden rounded-[2rem] bg-foreground p-6 text-background md:p-8 lg:sticky lg:top-24">
+        <div className="flex h-fit flex-col gap-5 lg:sticky lg:top-24">
+        <Card className="flex flex-col gap-3 border-amber-300/60 bg-amber-50/60">
+          <h2 className="flex items-center gap-2 font-semibold">
+            <Info className="size-4 text-amber-600" aria-hidden="true" />
+            {c.notesTitle}
+          </h2>
+          <ol className="flex flex-col gap-2.5 text-sm leading-relaxed text-foreground/80">
+            {[...c.notes, ...(needMember ? [c.notesMember] : [])].map((note, i) => (
+              <li key={note} className="flex gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xs font-semibold text-amber-700"
+                >
+                  {i + 1}
+                </span>
+                {note}
+              </li>
+            ))}
+          </ol>
+        </Card>
+
+        <aside className="relative flex flex-col gap-5 overflow-hidden rounded-[2rem] bg-foreground p-6 text-background md:p-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-primary/40 blur-3xl"
@@ -216,7 +222,6 @@ export function Checkout() {
           <div className="relative border-t border-background/15 pt-5">
             <p className="text-xs text-background/60">{p.dueNow}</p>
             <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">{usd(total)}</p>
-            <p className="mt-2 text-xs leading-relaxed text-background/60">{c.onePay}</p>
           </div>
           <button type="submit" className={cn(btnPrimary, 'relative h-12 w-full')}>
             {c.submit(usd(total))}
@@ -227,6 +232,7 @@ export function Checkout() {
             {c.redirectNote}
           </p>
         </aside>
+        </div>
       </form>
     </PageShell>
   )
