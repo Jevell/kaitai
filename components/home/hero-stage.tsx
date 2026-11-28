@@ -69,9 +69,9 @@ export function HeroStage() {
         {s.terminal.join('. ')} {s.reply}
       </p>
 
-      <div aria-hidden="true" className="relative flex flex-col items-center gap-8 px-5 py-8 md:block md:h-[600px] md:p-0">
+      <div aria-hidden="true" className="relative flex flex-col items-center gap-8 px-5 py-8 md:block md:h-[640px] md:p-0">
         {/* region chip */}
-        <div className="md:absolute md:left-1/2 md:top-7 md:-translate-x-1/2" style={layer(4)}>
+        <div className="z-20 md:absolute md:left-1/2 md:top-5 md:-translate-x-1/2" style={layer(2)}>
           <div className="flex items-center gap-3 rounded-2xl border border-border bg-card/90 px-4 py-2.5 shadow-sm backdrop-blur">
             <span className="relative flex size-2.5">
               <span className="absolute inset-0 rounded-full bg-success animate-ping-slow" />
@@ -132,7 +132,7 @@ export function HeroStage() {
         <FlowLink className="md:left-[55.5%] md:w-[11%]" active={phase >= 3} delay="-1.2s" />
 
         {/* phone */}
-        <div className="md:absolute md:left-1/2 md:top-[15%] md:-translate-x-1/2" style={layer(16)}>
+        <div className="md:absolute md:left-1/2 md:top-[18%] md:-translate-x-1/2" style={layer(10)}>
           <Phone phase={phase} done={done} />
         </div>
 
@@ -172,7 +172,7 @@ export function HeroStage() {
         </div>
 
         {/* phases */}
-        <div className="md:absolute md:bottom-6 md:left-1/2 md:-translate-x-1/2" style={layer(4)}>
+        <div className="md:absolute z-20 md:bottom-5 md:left-1/2 md:-translate-x-1/2" style={layer(2)}>
           <ol className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-border bg-card/90 p-1.5 shadow-sm backdrop-blur">
             {s.phases.map((p, i) => {
               const complete = done || i < activeStep
