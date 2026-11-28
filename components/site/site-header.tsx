@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { CircleHelp, Languages, MonitorSmartphone } from 'lucide-react'
+import { Languages, MonitorSmartphone } from 'lucide-react'
 import { actions, useHydrated, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { LogoMark } from './logo'
@@ -48,13 +48,6 @@ export function SiteHeader() {
             <Languages className="size-4" aria-hidden="true" />
             <span>{t.nav.switchTo}</span>
           </button>
-          <Link
-            href="/help"
-            className={cn(pillLink, 'hidden text-muted-foreground hover:bg-secondary hover:text-foreground sm:inline-flex')}
-          >
-            <CircleHelp className="size-4" aria-hidden="true" />
-            {t.nav.help}
-          </Link>
           {hydrated && user ? (
             <Link
               href="/workstations"

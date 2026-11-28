@@ -5,7 +5,6 @@ import { Orbit } from '@/components/home/orbit'
 import { Regions } from '@/components/home/regions'
 import { Pricing } from '@/components/home/pricing'
 import { Faq } from '@/components/home/faq'
-import { ClosingCta } from '@/components/home/closing-cta'
 import { SectionRail } from '@/components/site/section-rail'
 
 export default function HomePage() {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Regions />
       <Pricing />
       <Faq />
-      <ClosingCta />
     </main>
   )
 }
