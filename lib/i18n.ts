@@ -12,7 +12,6 @@ const zh = {
     switchTo: 'EN',
     switchLabel: '切換為英文',
   },
-  demoNotice: '展示模式，請使用範例資料。',
   hero: {
     eyebrow: '專屬 iOS 裝置 · 當地行動網路 · 五個地區',
     title: '你的專屬遠端 AI 工作站',
@@ -602,7 +601,6 @@ const en: Dict = {
     switchTo: '繁中',
     switchLabel: 'Switch to Traditional Chinese',
   },
-  demoNotice: 'Demo mode. Please use sample details.',
   hero: {
     eyebrow: 'Dedicated iOS device · Local mobile network · Five regions',
     title: 'Your dedicated remote AI workstation',

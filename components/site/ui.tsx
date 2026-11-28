@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Info, LoaderCircle } from 'lucide-react'
+import { LoaderCircle } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import type { AppId } from '@/lib/data'
 import type { HostStatus } from '@/lib/store'
@@ -52,16 +52,6 @@ export function PageHeading({ eyebrow, title, desc }: { eyebrow?: string; title:
       <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{title}</h1>
       {desc && <p className="text-pretty leading-relaxed text-muted-foreground">{desc}</p>}
     </div>
-  )
-}
-
-export function DemoNotice() {
-  const { t } = useT()
-  return (
-    <p className="mb-6 flex items-center gap-2 rounded-lg border border-primary/20 bg-accent px-3.5 py-2.5 text-sm text-accent-foreground">
-      <Info className="size-4 shrink-0" aria-hidden="true" />
-      {t.demoNotice}
-    </p>
   )
 }
 

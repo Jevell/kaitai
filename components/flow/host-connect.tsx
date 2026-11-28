@@ -7,7 +7,6 @@ import { actions, useStore, useT, type Host } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import {
   Card,
-  DemoNotice,
   Field,
   HostStatusBadge,
   PageHeading,
@@ -52,7 +51,6 @@ export function HostConnect() {
         {t.host.back}
       </Link>
       <PageHeading title={t.host.title} desc={t.host.desc} />
-      <DemoNotice />
       <div className="flex flex-col gap-6">
         <Card>
           <form onSubmit={test} className="flex flex-col gap-4">

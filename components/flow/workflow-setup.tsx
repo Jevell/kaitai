@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils'
 import {
   AppIcon,
   Card,
-  DemoNotice,
   EmptyState,
   Field,
   HostStatusBadge,
@@ -63,7 +62,6 @@ function WorkflowSetupInner() {
   return (
     <>
       <PageHeading eyebrow={t.common.step(3, 3)} title={t.workflow.title} desc={t.workflow.desc} />
-      <DemoNotice />
       <div className="flex flex-col gap-6">
         <Card className="flex flex-col gap-5">
           <fieldset>

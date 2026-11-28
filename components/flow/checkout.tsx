@@ -8,7 +8,7 @@ import { PAYMENT_METHODS, type PaymentMethodId } from '@/lib/data'
 import { useOrder } from '@/lib/order'
 import { actions, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import { Card, DemoNotice, Field, PageHeading, PageShell, btnGhost, btnPrimary, inputClass } from '@/components/site/ui'
+import { Card, Field, PageHeading, PageShell, btnGhost, btnPrimary, inputClass } from '@/components/site/ui'
 import { AppIcon } from '@/components/site/ui'
 import { MethodMark } from './method-mark'
 
@@ -47,7 +47,6 @@ export function Checkout() {
   return (
     <PageShell width="lg">
       <PageHeading eyebrow={t.common.step(2, 2)} title={c.title} desc={c.desc} />
-      <DemoNotice />
       <form onSubmit={submit} noValidate className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
         <div className="flex flex-col gap-5">
           <Card className="flex flex-col gap-4">
