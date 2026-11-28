@@ -105,13 +105,13 @@ export function UseCases() {
                 <Node icon={Monitor} label="KaiTai" value={u.workstation} variant="workstation" />
                 <Connector />
                 <Node icon={Icon} label={u.connectVia} value={item.source} variant="source" workingLabel={u.working} />
-                <Connector delay={900} />
+                <Connector delay={300} />
                 <Node
                   icon={CircleCheck}
                   label={u.resultLabel}
                   value={item.result}
                   variant="result"
-                  appearDelay={1500}
+                  appearDelay={700}
                 />
               </div>
 
@@ -179,7 +179,7 @@ function Node({
     <div
       className={cn(
         'flex w-[5.5rem] shrink-0 flex-col items-center gap-2 text-center md:w-28',
-        appearDelay !== undefined && 'animate-in fade-in zoom-in-90 duration-500 fill-mode-both',
+        appearDelay !== undefined && 'animate-in fade-in zoom-in-90 duration-300 fill-mode-both',
       )}
       style={appearDelay !== undefined ? { animationDelay: `${appearDelay}ms` } : undefined}
     >
