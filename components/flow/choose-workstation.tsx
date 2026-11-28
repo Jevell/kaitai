@@ -32,10 +32,7 @@ export function ChooseWorkstation() {
       setError(selectedRegion ? t.home.pricing.noStock : t.choose.pickRegion)
       return
     }
-    if (!s.user) {
-      router.push('/signup?next=/choose')
-      return
-    }
+    if (!s.user) actions.signIn({ name: t.auth.sampleName, email: 'demo@kaitai.example' })
     actions.confirmWorkstation()
     router.push('/apps')
   }
@@ -104,7 +101,7 @@ export function ChooseWorkstation() {
           {s.workstation && s.workstation.region !== selected && selected && (
             <p className="text-sm text-warning">{t.choose.replaceNote}</p>
           )}
-          {!s.user && <p className="text-sm text-muted-foreground">{t.choose.needAccount}</p>}
+          {!s.user && <p className="text-sm text-muted-foreground">{t.choose.accountNote}</p>}
           <p className="text-sm text-muted-foreground">{t.choose.forApp(APP_NAMES[s.preferredApp])}</p>
           {error && (
             <p role="alert" className="text-sm text-destructive">

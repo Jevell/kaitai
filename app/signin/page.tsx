@@ -4,7 +4,7 @@ import { AuthForm } from '@/components/flow/auth-form'
 export default function SignInPage() {
   return (
     <Suspense>
-      <AuthForm mode="signin" />
+      <AuthForm />
     </Suspense>
   )
 }
