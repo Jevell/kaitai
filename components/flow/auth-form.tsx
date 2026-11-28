@@ -2,10 +2,21 @@
 
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { actions, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import { Card, Field, PageHeading, PageShell, btnPrimary, inputClass } from '@/components/site/ui'
+import {
+  Card,
+  Field,
+  PageHeading,
+  PageShell,
+  btnOutline,
+  btnPrimary,
+  inputClass,
+} from '@/components/site/ui'
+
+const RESEND_SECONDS = 60
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function safeNext(value: string | null) {
   return value && value.startsWith('/') && !value.startsWith('//') ? value : '/workstations'
@@ -21,7 +32,27 @@ export function AuthForm({ mode }: { mode: 'signup' | 'signin' }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('demo@kaitai.example')
   const [password, setPassword] = useState('demo-password')
+  const [code, setCode] = useState('')
+  const [sentTo, setSentTo] = useState('')
+  const [countdown, setCountdown] = useState(0)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (countdown <= 0) return
+    const timer = setTimeout(() => setCountdown((s) => s - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [countdown])
+
+  function sendCode() {
+    const value = email.trim()
+    if (!EMAIL_PATTERN.test(value)) {
+      setError(t.auth.invalidEmail)
+      return
+    }
+    setError('')
+    setSentTo(value)
+    setCountdown(RESEND_SECONDS)
+  }
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -29,6 +60,16 @@ export function AuthForm({ mode }: { mode: 'signup' | 'signin' }) {
     if (!email.trim() || !password) {
       setError(t.auth.required)
       return
+    }
+    if (isSignUp) {
+      if (!sentTo || sentTo !== email.trim()) {
+        setError(t.auth.codeFirst)
+        return
+      }
+      if (!/^\d{6}$/.test(code)) {
+        setError(t.auth.invalidCode)
+        return
+      }
     }
     actions.signIn({ name: displayName, email: email.trim() })
     router.push(next)
@@ -67,6 +108,40 @@ export function AuthForm({ mode }: { mode: 'signup' | 'signin' }) {
               required
             />
           </Field>
+          {isSignUp && (
+            <Field id="code" label={t.auth.code}>
+              <div className="flex gap-2">
+                <input
+                  id="code"
+                  inputMode="numeric"
+                  pattern="\d{6}"
+                  maxLength={6}
+                  className={cn(inputClass, 'tracking-[0.3em] placeholder:tracking-normal')}
+                  value={code}
+                  placeholder={t.auth.codePlaceholder}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                  autoComplete="one-time-code"
+                />
+                <button
+                  type="button"
+                  onClick={sendCode}
+                  disabled={countdown > 0}
+                  className={cn(btnOutline, 'h-11 shrink-0 px-4 text-sm')}
+                >
+                  {countdown > 0
+                    ? t.auth.resendIn(countdown)
+                    : sentTo
+                      ? t.auth.resendCode
+                      : t.auth.sendCode}
+                </button>
+              </div>
+              {sentTo && (
+                <p role="status" className="text-xs text-muted-foreground">
+                  {t.auth.codeSent(sentTo)}
+                </p>
+              )}
+            </Field>
+          )}
           <Field id="password" label={t.auth.password}>
             <input
               id="password"
