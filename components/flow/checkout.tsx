@@ -61,13 +61,19 @@ export function Checkout() {
               <Row label={c.rows.location} value={`${region.name[lang]} · ${region.code}`} />
               <Row label={c.rows.device} value={`${t.choose.deviceValue} · ${t.choose.networkValue(region.name[lang])}`} />
               <Row label={c.rows.term} value={termLabel} />
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">{c.rows.apps}</dt>
-                <dd className="flex items-center gap-2 text-right font-medium">
-                  {needMember && <AppIcon app="claude" className="size-6 rounded-md text-xs" />}
-                  {needMember ? c.appsMember(planInfo.name) : c.appsOwn}
-                </dd>
-              </div>
+              <Row label={c.rows.assist} value={needMember ? c.assistYes : c.assistNo} />
+              {needMember && (
+                <>
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <dt className="text-muted-foreground">{c.rows.app}</dt>
+                    <dd className="flex items-center gap-2 text-right font-medium">
+                      <AppIcon app="claude" className="size-6 rounded-md text-xs" />
+                      {c.appName}
+                    </dd>
+                  </div>
+                  <Row label={c.rows.plan} value={c.planValue(planInfo.name)} />
+                </>
+              )}
             </dl>
           </Card>
 
