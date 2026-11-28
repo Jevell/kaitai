@@ -476,6 +476,10 @@ const zh = {
         a: '會。購買後，您將直接獲得帳號和密碼。每個帳號均與一台設備一對一綁定，本站不單獨出售帳號。您可以在其他環境中繼續使用該帳號，但更換登入環境可能會增加封號風險，建議始終在綁定設備上登入。',
       },
       {
+        q: '購買的帳號會被停用嗎？',
+        a: '在與帳號綁定的設備上正常使用時，帳號通常可以保持正常狀態，但我們無法保證帳號始終不會被停用。敏感或高風險操作可能導致帳號被封禁。如帳號被封禁，本站不提供退款。請在購買前確認您已了解相關風險及退款規則。',
+      },
+      {
         q: '費用怎麼計算？月度和季度有什麼差別？',
         a: '費用由兩部分組成：設備租用費，以及（若選擇協助註冊）Claude 會員費。設備可選月度或季度，季度租用享 15% 優惠；會員僅支援月度付費，按月扣費。選購頁會即時顯示首次應付金額，實際金額以確認訂單時的報價為準。',
       },
@@ -993,6 +997,10 @@ const en: Dict = {
       {
         q: 'Will I receive an account and password after purchase?',
         a: 'Yes. After purchase you receive the account and password directly. Each account is bound one-to-one to a device, and we do not sell accounts separately. You can keep using the account in other environments, but changing the sign-in environment may raise the risk of a ban, so we recommend always signing in on the bound device.',
+      },
+      {
+        q: 'Can a purchased account be banned?',
+        a: 'When used normally on the device it is bound to, an account usually stays in good standing, but we cannot guarantee it will never be banned. Sensitive or high-risk actions may lead to a ban. If an account is banned, we do not offer refunds. Please make sure you understand the risks and the refund policy before purchasing.',
       },
       {
         q: 'How is pricing calculated, and what is the difference between monthly and quarterly?',
