@@ -13,7 +13,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Card, EmptyState, btnOutline, btnPrimary, inputClass } from '@/components/site/ui'
+import { EmptyState, inputClass } from '@/components/site/ui'
 import { ConsoleHeading, ExpiryText, useNow } from '@/components/console/shell'
 import { RenewDeviceDialog } from '@/components/console/renew-dialogs'
 import { TicketDialog } from '@/components/console/ticket-dialog'
@@ -22,6 +22,11 @@ import { actions, deviceExpiry, isRestarting, useStore, useT } from '@/lib/store
 import { cn } from '@/lib/utils'
 
 const NAME_MAX = 20
+
+const flatBase =
+  'inline-flex h-9 items-center justify-center rounded-lg px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50'
+const flatPrimary = cn(flatBase, 'bg-primary text-primary-foreground hover:bg-primary/90')
+const flatOutline = cn(flatBase, 'border border-border bg-card text-foreground hover:bg-muted')
 
 export function DeviceView() {
   const { t, lang } = useT()
@@ -57,94 +62,90 @@ export function DeviceView() {
     <>
       <ConsoleHeading title={d.title} desc={d.desc} />
 
-      <Card className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3.5">
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-foreground text-white">
-              <MonitorSmartphone className="size-6" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              {editing ? (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    saveName()
-                  }}
-                  className="flex flex-wrap items-center gap-2"
+      <section className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="flex items-center gap-3.5 px-5 py-5 sm:px-6">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <MonitorSmartphone className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            {editing ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  saveName()
+                }}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <label htmlFor="device-name" className="sr-only">
+                  {d.name}
+                </label>
+                <input
+                  id="device-name"
+                  autoFocus
+                  value={draft}
+                  maxLength={NAME_MAX}
+                  placeholder={d.namePlaceholder}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Escape' && setEditing(false)}
+                  className={cn(inputClass, 'h-9 w-56 rounded-lg')}
+                />
+                <button type="submit" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+                  {t.dash.common.save}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditing(false)}
+                  className="text-sm text-muted-foreground underline-offset-4 hover:underline"
                 >
-                  <label htmlFor="device-name" className="sr-only">
-                    {d.name}
-                  </label>
-                  <input
-                    id="device-name"
-                    autoFocus
-                    value={draft}
-                    maxLength={NAME_MAX}
-                    placeholder={d.namePlaceholder}
-                    onChange={(e) => setDraft(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Escape' && setEditing(false)}
-                    className={cn(inputClass, 'h-10 w-56')}
-                  />
-                  <button type="submit" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                    {t.dash.common.save}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditing(false)}
-                    className="text-sm text-muted-foreground underline-offset-4 hover:underline"
-                  >
-                    {t.dash.common.cancel}
-                  </button>
-                </form>
-              ) : (
-                <div className="flex items-center gap-1.5">
-                  <h2 className="truncate text-xl font-semibold">{name}</h2>
-                  <button
-                    type="button"
-                    onClick={startEdit}
-                    aria-label={d.rename}
-                    className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"
-                  >
-                    <Pencil className="size-4" aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-              <p className="mt-0.5 text-sm text-muted-foreground">{d.spec(region)}</p>
-              {editing && <p className="mt-1 text-xs text-muted-foreground">{d.nameHint}</p>}
-            </div>
+                  {t.dash.common.cancel}
+                </button>
+              </form>
+            ) : (
+              <div className="flex items-center gap-1">
+                <h2 className="truncate text-base font-semibold sm:text-lg">{name}</h2>
+                <button
+                  type="button"
+                  onClick={startEdit}
+                  aria-label={d.rename}
+                  className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                >
+                  <Pencil className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+            <p className="mt-0.5 text-sm text-muted-foreground">{d.spec(region)}</p>
+            {editing && <p className="mt-1 text-xs text-muted-foreground">{d.nameHint}</p>}
           </div>
         </div>
 
-        <dl className="grid gap-px overflow-hidden rounded-xl border border-border bg-border text-sm sm:grid-cols-3">
-          <div className="bg-card p-4">
+        <dl className="grid divide-y divide-border border-t border-border text-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="px-5 py-4 sm:px-6">
             <dt className="text-xs text-muted-foreground">{d.region}</dt>
-            <dd className="mt-1.5 font-medium">{region}</dd>
+            <dd className="mt-1 font-medium">{region}</dd>
           </div>
-          <div className="bg-card p-4">
+          <div className="px-5 py-4 sm:px-6">
             <dt className="text-xs text-muted-foreground">{d.status}</dt>
-            <dd className="mt-1.5">
+            <dd
+              className={cn(
+                'mt-1 flex items-center gap-2 font-medium',
+                restarting ? 'text-warning' : 'text-success',
+              )}
+            >
               <span
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
-                  restarting ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success',
-                )}
-              >
-                <span
-                  className={cn('size-1.5 rounded-full', restarting ? 'animate-pulse bg-warning' : 'bg-success')}
-                  aria-hidden="true"
-                />
-                {restarting ? d.statuses.restarting : d.statuses.online}
-              </span>
+                className={cn('size-2 rounded-full', restarting ? 'animate-pulse bg-warning' : 'bg-success')}
+                aria-hidden="true"
+              />
+              {restarting ? d.statuses.restarting : d.statuses.online}
             </dd>
           </div>
-          <div className="bg-card p-4">
+          <div className="px-5 py-4 sm:px-6">
             <dt className="text-xs text-muted-foreground">{d.expires}</dt>
-            <dd className="mt-1.5 flex items-start justify-between gap-3">
+            <dd className="mt-1 flex items-start justify-between gap-3">
               <ExpiryText expiresAt={expiry} now={now} />
               <button
                 type="button"
                 onClick={() => setRenewOpen(true)}
-                className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition hover:bg-primary/90"
+                className="shrink-0 rounded-md border border-primary/30 px-2.5 py-1 text-xs font-medium text-primary transition hover:bg-primary/10"
               >
                 {d.renew}
               </button>
@@ -155,31 +156,31 @@ export function DeviceView() {
         {restarting && (
           <p
             role="status"
-            className="flex items-start gap-2 rounded-xl bg-warning/10 px-4 py-3 text-sm leading-relaxed text-warning"
+            className="flex items-start gap-2 border-t border-border bg-warning/10 px-5 py-3 text-sm leading-relaxed text-warning sm:px-6"
           >
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {d.restartingNote}
           </p>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2 border-t border-border bg-muted/40 px-5 py-4 sm:px-6">
           {restarting ? (
-            <button type="button" disabled title={d.openDisabled} className={cn(btnPrimary, 'pointer-events-none opacity-50')}>
+            <button type="button" disabled title={d.openDisabled} className={flatPrimary}>
               {d.open}
             </button>
           ) : (
-            <Link href="/remote" className={btnPrimary}>
+            <Link href="/remote" className={flatPrimary}>
               {d.open}
             </Link>
           )}
-          <button type="button" disabled={restarting} onClick={() => setRestartOpen(true)} className={btnOutline}>
+          <button type="button" disabled={restarting} onClick={() => setRestartOpen(true)} className={flatOutline}>
             {d.restart}
           </button>
-          <button type="button" onClick={() => setFaultOpen(true)} className={btnOutline}>
+          <button type="button" onClick={() => setFaultOpen(true)} className={flatOutline}>
             {d.fault}
           </button>
         </div>
-      </Card>
+      </section>
 
       <RenewDeviceDialog open={renewOpen} onOpenChange={setRenewOpen} />
       <TicketDialog open={faultOpen} onOpenChange={setFaultOpen} preset="fault" />
