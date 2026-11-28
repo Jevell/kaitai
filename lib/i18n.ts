@@ -310,6 +310,8 @@ const zh = {
       dueNow: '首次應付',
       thenMonthly: (amount: string) => `之後每月 ${amount}`,
       perMonthShort: '/ 月',
+      kycTitle: '關於 KYC 驗證',
+      kycNote: '註冊後的帳戶可能會觸發 KYC 身分驗證。目前價格不含 KYC 費用；若觸發，可另行付費由我們協助處理。',
       note: '價格為示例，確認訂單時以實際報價為準。',
       noStock: '此地區暫無設備，請選擇其他地區。',
       cta: (region: string) => `選擇${region}並繼續`,
@@ -830,6 +832,9 @@ const en: Dict = {
       dueNow: 'Due today',
       thenMonthly: (amount: string) => `Then ${amount} per month`,
       perMonthShort: '/ mo',
+      kycTitle: 'About KYC verification',
+      kycNote:
+        'A newly registered account may trigger KYC identity verification. The price above does not include KYC; if it is triggered, we can handle it for an additional fee.',
       note: 'Prices are examples. The final quote is shown when you confirm.',
       noStock: 'No devices in this region. Please pick another.',
       cta: (region: string) => `Continue with ${region}`,

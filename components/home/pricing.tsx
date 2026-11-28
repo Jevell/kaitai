@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Info } from 'lucide-react'
 import { CLAUDE_PLANS, REGIONS, deviceTotal, type ClaudePlanId, type RegionId, type RentalTerm } from '@/lib/data'
 import { actions, useStore, useT } from '@/lib/store'
 import { AppIcon, btnPrimary } from '@/components/site/ui'
@@ -282,6 +282,16 @@ export function Pricing() {
                   )}
                 </div>
               </dl>
+
+              {needMember && (
+                <div className="relative flex gap-2.5 rounded-2xl bg-background/10 p-3.5">
+                  <Info className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
+                  <p className="text-xs leading-relaxed text-background/70">
+                    <span className="font-semibold text-background/90">{p.kycTitle}</span>
+                    <span className="mt-0.5 block">{p.kycNote}</span>
+                  </p>
+                </div>
+              )}
 
               <div className="relative border-t border-background/15 pt-5">
                 <p className="text-xs text-background/60">{p.dueNow}</p>
