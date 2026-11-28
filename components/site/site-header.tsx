@@ -74,7 +74,6 @@ export function SiteHeader() {
             <span className="sr-only sm:hidden">{t.nav.contact}</span>
           </a>
         </nav>
-        </nav>
       </div>
     </header>
   )
