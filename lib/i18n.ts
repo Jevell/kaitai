@@ -119,7 +119,7 @@ const zh = {
       { title: '配置 AI 應用。', body: '選擇 Claude、Gemini，或同時配置兩者或其他應用，登入你自己的應用帳號。' },
       {
         title: '開始第一個工作流。',
-        body: '選擇開發或研究任務。處理本機程式碼時，連接開發主機並指定目錄；整理資料時，直接在應用中加入素材。',
+        body: '準備開始自己的工作任務，選擇合適自己的工作流，開展工作吧！',
       },
     ],
   },
@@ -588,7 +588,7 @@ const en: Dict = {
       },
       {
         title: 'Start your first workflow.',
-        body: 'Choose a coding or research task. Connect your machine and select a folder for local code, or add source material directly in the app for research.',
+        body: 'Get ready for your own work: pick the workflow that fits you and get started!',
       },
     ],
   },
