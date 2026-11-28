@@ -8,8 +8,14 @@ import type { HostStatus } from '@/lib/store'
 import { useHydrated, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
-export const btnPrimary = cn(buttonVariants(), 'h-11 gap-2 px-5 text-[15px]')
-export const btnOutline = cn(buttonVariants({ variant: 'outline' }), 'h-11 gap-2 px-5 text-[15px]')
+export const btnPrimary = cn(
+  buttonVariants(),
+  'h-11 gap-2 rounded-full px-6 text-[15px] shadow-[0_8px_24px_-8px_rgb(36_83_224/0.6)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgb(36_83_224/0.7)]',
+)
+export const btnOutline = cn(
+  buttonVariants({ variant: 'outline' }),
+  'h-11 gap-2 rounded-full bg-card px-6 text-[15px] transition-all hover:-translate-y-0.5',
+)
 export const btnGhost = cn(buttonVariants({ variant: 'ghost' }), 'h-10 gap-2 px-3 text-sm')
 
 export const inputClass =

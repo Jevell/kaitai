@@ -1,86 +1,106 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { ArrowRight, MapPin } from 'lucide-react'
-import { REGIONS, type RegionId } from '@/lib/data'
-import { actions, useT } from '@/lib/store'
-import { SectionHeading } from './section-heading'
+import { useEffect, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { APP_IDS, APP_NAMES, REGIONS, type RegionId } from '@/lib/data'
+import { actions, useStore, useT } from '@/lib/store'
+import { AppIcon, btnPrimary } from '@/components/site/ui'
+import { cn } from '@/lib/utils'
+import { Reveal, SectionTitle } from './motion'
 
 export function Pricing() {
   const { t, lang } = useT()
   const router = useRouter()
+  const { region: stored } = useStore()
+  const [selected, setSelected] = useState<RegionId>('jp')
 
-  function choose(id: RegionId) {
-    actions.setRegion(id)
-    router.push(`/choose?region=${id}`)
-  }
+  useEffect(() => {
+    if (stored) setSelected(stored)
+  }, [stored])
+
+  const region = REGIONS.find((r) => r.id === selected) ?? REGIONS[0]
 
   return (
-    <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 md:px-6">
-      <SectionHeading eyebrow={t.pricing.eyebrow} title={t.pricing.title} desc={t.pricing.deviceNote} />
+    <section id="pricing" className="relative scroll-mt-24 border-y border-border bg-card py-24 md:py-32">
+      <div className="mx-auto max-w-4xl px-4 md:px-6">
+        <SectionTitle
+          eyebrow={t.pricing.eyebrow}
+          titleA={t.home.pricing.titleA}
+          titleB={t.home.pricing.titleB}
+          desc={t.pricing.deviceNote}
+        />
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">{t.pricing.title}</caption>
-          <thead className="hidden bg-muted/70 text-xs font-medium text-muted-foreground md:table-header-group">
-            <tr>
-              <th scope="col" className="px-6 py-3.5">
-                {t.pricing.deviceLocation}
-              </th>
-              <th scope="col" className="px-6 py-3.5">
-                {t.pricing.workstationPrice}
-              </th>
-              <th scope="col" className="px-6 py-3.5">
-                {t.pricing.appPrice}
-              </th>
-              <th scope="col" className="px-6 py-3.5">
-                <span className="sr-only">{t.pricing.choose}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {REGIONS.map((r) => (
-              <tr key={r.id} className="grid grid-cols-2 gap-x-4 gap-y-3 p-5 md:table-row md:p-0">
-                <th scope="row" className="col-span-2 font-normal md:px-6 md:py-4">
-                  <span className="flex items-center gap-3">
-                    <MapPin className="size-4 text-primary" aria-hidden="true" />
-                    <span className="text-base font-medium text-foreground">{r.name[lang]}</span>
-                    <span className="font-mono text-xs text-muted-foreground">{r.code}</span>
-                  </span>
-                </th>
-                <td className="md:px-6 md:py-4">
-                  <span className="block text-xs text-muted-foreground md:hidden">{t.pricing.workstationPrice}</span>
-                  <PriceBlank label={t.pricing.blank} />
-                </td>
-                <td className="md:px-6 md:py-4">
-                  <span className="block text-xs text-muted-foreground md:hidden">{t.pricing.appPrice}</span>
-                  <PriceBlank label={t.pricing.blank} />
-                </td>
-                <td className="col-span-2 md:px-6 md:py-4 md:text-right">
+        <Reveal className="mt-12">
+          <div className="relative rounded-[2rem] border border-border bg-background p-5 shadow-[0_40px_80px_-40px_rgb(36_83_224/0.45)] md:p-8">
+            <p className="text-sm font-semibold text-foreground">{t.home.pricing.pick}</p>
+            <div role="radiogroup" aria-label={t.home.pricing.pick} className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
+              {REGIONS.map((r) => {
+                const on = r.id === selected
+                return (
                   <button
+                    key={r.id}
                     type="button"
-                    onClick={() => choose(r.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-primary hover:underline underline-offset-4"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => {
+                      setSelected(r.id)
+                      actions.setRegion(r.id)
+                    }}
+                    className={cn(
+                      'relative flex flex-col items-start gap-3 rounded-2xl border-2 bg-card p-4 text-left transition-all duration-300',
+                      on ? 'border-primary' : 'border-transparent ring-1 ring-border hover:ring-primary/40',
+                    )}
                   >
-                    {t.pricing.choose}
-                    <span className="sr-only">: {r.name[lang]}</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <span className="flex w-full items-center justify-between">
+                      <span className="font-mono text-xs font-semibold text-muted-foreground">{r.code}</span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'flex size-4 items-center justify-center rounded-full border',
+                          on ? 'border-primary' : 'border-input',
+                        )}
+                      >
+                        <span className={cn('size-2 rounded-full bg-primary transition-transform', on ? 'scale-100' : 'scale-0')} />
+                      </span>
+                    </span>
+                    <span className="font-semibold text-foreground">{r.name[lang]}</span>
+                    <span className="rounded-md border border-dashed border-input px-2 py-0.5 text-[11px] text-muted-foreground">
+                      {t.pricing.blank}
+                    </span>
                   </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-4 text-sm text-muted-foreground">{t.pricing.appNote}</p>
-    </section>
-  )
-}
+                )
+              })}
+            </div>
 
-function PriceBlank({ label }: { label: string }) {
-  return (
-    <span className="mt-1 inline-flex h-7 min-w-24 items-center rounded-md border border-dashed border-input px-2.5 text-xs text-muted-foreground md:mt-0">
-      {label}
-    </span>
+            <p className="mt-8 text-sm font-semibold text-foreground">{t.home.pricing.apps}</p>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {APP_IDS.map((id) => (
+                <div key={id} className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
+                  <AppIcon app={id} />
+                  <div className="flex-1">
+                    <p className="font-semibold text-foreground">{APP_NAMES[id]}</p>
+                    <p className="text-xs text-muted-foreground">{t.pricing.appPrice}</p>
+                  </div>
+                  <span className="rounded-md border border-dashed border-input px-2 py-0.5 text-[11px] text-muted-foreground">
+                    {t.pricing.blank}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-center text-xs text-muted-foreground">{t.pricing.appNote}</p>
+
+            <button
+              type="button"
+              onClick={() => router.push(`/choose?region=${region.id}`)}
+              className={cn(btnPrimary, 'mt-6 h-12 w-full')}
+            >
+              {t.home.pricing.cta(region.name[lang])}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   )
 }
