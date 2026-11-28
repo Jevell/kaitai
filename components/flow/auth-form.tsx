@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { actions, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
-import { Card, DemoNotice, Field, PageHeading, PageShell, btnPrimary, inputClass } from '@/components/site/ui'
+import { Card, Field, PageHeading, PageShell, btnPrimary, inputClass } from '@/components/site/ui'
 
 function safeNext(value: string | null) {
   return value && value.startsWith('/') && !value.startsWith('//') ? value : '/workstations'
@@ -42,7 +42,6 @@ export function AuthForm({ mode }: { mode: 'signup' | 'signin' }) {
         title={isSignUp ? t.auth.signUpTitle : t.auth.signInTitle}
         desc={isSignUp ? t.auth.signUpDesc : t.auth.signInDesc}
       />
-      <DemoNotice />
       <Card>
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
           {isSignUp && (
