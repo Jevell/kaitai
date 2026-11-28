@@ -196,7 +196,7 @@ export function RemoteScreen() {
   const restarting = isRestarting(s, now)
 
   const toolButton =
-    'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-sm text-white transition hover:bg-white/20 focus-visible:ring-3 focus-visible:ring-white/40 outline-none lg:h-auto lg:w-full lg:flex-col lg:gap-1 lg:rounded-xl lg:px-1 lg:py-2.5 lg:text-[11px]'
+    'inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 text-sm text-white transition hover:bg-white/20 focus-visible:ring-3 focus-visible:ring-white/40 outline-none lg:h-auto lg:w-full lg:flex-col lg:gap-0.5 lg:rounded-lg lg:px-0.5 lg:py-1.5 lg:text-[10px] lg:leading-tight'
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 md:px-6 md:py-8">
@@ -229,9 +229,9 @@ export function RemoteScreen() {
           >
             <PhoneScreen key={screenKey} restarting={restarting} />
           </div>
-          <div className="order-2 flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-white/10 px-4 py-3 lg:order-1 lg:w-[76px] lg:flex-col lg:justify-center lg:gap-3 lg:border-r lg:border-t-0 lg:px-2 lg:py-4">
+          <div className="order-2 flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-white/10 px-4 py-3 lg:order-1 lg:w-[52px] lg:flex-col lg:justify-center lg:gap-2 lg:border-r lg:border-t-0 lg:px-1.5 lg:py-4">
             <button type="button" onClick={() => setScreenKey((k) => k + 1)} className={toolButton}>
-              <House className="size-5" aria-hidden="true" />
+              <House className="size-5 lg:size-4" aria-hidden="true" />
               <span>{d.toolbar.home}</span>
             </button>
             <button
@@ -242,11 +242,11 @@ export function RemoteScreen() {
               }}
               className={toolButton}
             >
-              <Camera className="size-5" aria-hidden="true" />
+              <Camera className="size-5 lg:size-4" aria-hidden="true" />
               <span>{shot ? t.dash.common.saved : d.toolbar.shot}</span>
             </button>
             <button type="button" onClick={() => stageRef.current?.requestFullscreen?.()} className={toolButton}>
-              <Maximize2 className="size-5" aria-hidden="true" />
+              <Maximize2 className="size-5 lg:size-4" aria-hidden="true" />
               <span>{d.toolbar.fullscreen}</span>
             </button>
           </div>
