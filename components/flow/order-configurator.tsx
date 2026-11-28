@@ -271,7 +271,6 @@ export function OrderConfigurator({ onContinue }: { onContinue: () => void }) {
           {p.cta}
           <ArrowRight className="size-4" aria-hidden="true" />
         </button>
-        <p className="relative text-center text-xs text-background/50">{p.note}</p>
       </aside>
     </div>
   )
