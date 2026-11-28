@@ -301,7 +301,7 @@ const zh = {
       rentalQ: '設備租用時間',
       month: '月度',
       quarter: '季度',
-      quarterSave: '省 10%',
+      quarterSave: '省 15%',
       summary: '費用預覽',
       lineDevice: (region: string, term: string) => `${region}工作站 · ${term}`,
       lineMember: (plan: string) => `Claude ${plan} 會員`,
@@ -457,23 +457,39 @@ const zh = {
   },
   help: {
     title: '幫助中心',
-    desc: '關於工作站、開發主機與 AI 帳號的常見問題。',
+    desc: '關於工作站、地區、AI 帳號、費用與開發主機的常見問題。',
     faqs: [
       {
-        q: '換一台電腦，還能接著使用嗎？',
-        a: '登入開台後，可回到同一台遠端工作站，使用已配置的 AI 應用與工作流。',
+        q: '開台是什麼？我能用它做什麼？',
+        a: '開台提供專屬的遠端 AI 工作站：一人一台 iOS 裝置，放在你選擇的地區，使用當地行動網路。你可以在上面登入 Claude、Gemini 等 AI 應用，寫程式、改稿、做研究或處理素材，不必自己架設環境。',
       },
       {
-        q: '開發主機需要保持開機嗎？',
-        a: '需要讀寫本機檔案或執行測試時，目標主機必須開機、連網並完成授權。主機離線時，需待重新連線才能繼續該操作。',
+        q: '工作站在哪裡？我該怎麼選地區？',
+        a: '目前提供美國、英國、德國、日本、馬來西亞五個地區。選的是設備放置的地方，與你現在身處的位置無關；選購時會標示各地區「有空閒設備」或「暫無設備」，暫無設備的地區需改選其他地區。',
       },
       {
-        q: '關閉瀏覽器後，任務會怎樣？',
-        a: '下次可回到原工作站。個別任務能否在背景繼續，取決於應用與執行環境。',
+        q: '我需要自己準備 Claude 或 Gemini 帳號嗎？',
+        a: '可以用自己的帳號登入，帳號與訂閱由你自己持有，用量依各服務的方案而定。若還沒有 Claude 會員，也可以在選購時選擇「協助我註冊」，由我們協助開通 Pro、Max 5x 或 Max 20x 會員。',
       },
       {
-        q: 'AI 帳號和訂閱如何使用？',
-        a: '請登入自己的 Claude 或 Gemini 帳號。可用功能及用量依各服務的帳號與方案而定。',
+        q: '費用怎麼計算？月度和季度有什麼差別？',
+        a: '費用由兩部分組成：設備租用費，以及（若選擇協助註冊）Claude 會員費。設備可選月度或季度，季度租用享 15% 優惠；會員僅支援月度付費，按月扣費。選購頁會即時顯示首次應付金額，實際金額以確認訂單時的報價為準。',
+      },
+      {
+        q: '我可以用電腦和手機操作工作站嗎？',
+        a: '可以。隨時可透過電腦端或行動端連上同一台工作站，換裝置登入後，已配置的 AI 應用與工作流都還在，可直接接著做。',
+      },
+      {
+        q: '怎麼讓 Claude 處理我電腦上的專案？',
+        a: '先授權並連接你的開發主機，再指定專案目錄。主機只會綁定到你自己的工作站，Claude 只能存取你指定的目錄，也可以隨時解除連線。讀寫檔案或執行測試時，主機需要保持開機並連網；離線時，待重新連線後才能繼續該操作。',
+      },
+      {
+        q: '關閉瀏覽器或離開後，任務會怎樣？',
+        a: '工作站會一直保留，下次登入可回到原來的畫面與設定。個別任務能否在背景繼續執行，取決於所使用的應用與執行環境。',
+      },
+      {
+        q: '我的資料和網路安全嗎？有哪些地區不能使用？',
+        a: '每台工作站只供你一人使用，不與其他客戶共用，不同客戶的工作站網路彼此隔離。開台目前未在中國大陸地區提供服務。',
       },
     ],
     more: '還沒準備好？先看看可以做什麼。',
@@ -800,7 +816,7 @@ const en: Dict = {
       rentalQ: 'Device rental term',
       month: 'Monthly',
       quarter: 'Quarterly',
-      quarterSave: 'Save 10%',
+      quarterSave: 'Save 15%',
       summary: 'Price preview',
       lineDevice: (region: string, term: string) => `${region} workstation · ${term}`,
       lineMember: (plan: string) => `Claude ${plan} membership`,
@@ -956,23 +972,39 @@ const en: Dict = {
   },
   help: {
     title: 'Help center',
-    desc: 'Common questions about workstations, development machines, and AI accounts.',
+    desc: 'Common questions about workstations, regions, AI accounts, pricing, and development machines.',
     faqs: [
       {
-        q: 'Can I return from another computer?',
-        a: 'Sign in to KaiTai to return to the same remote workstation, with your AI apps and workflows already set up.',
+        q: 'What is KaiTai, and what can I do with it?',
+        a: 'KaiTai gives you a dedicated remote AI workstation: one iOS device just for you, placed in the region you choose and using that region’s mobile network. Sign in to AI apps such as Claude and Gemini to write code, edit drafts, do research, or process media, with no environment to set up yourself.',
       },
       {
-        q: 'Does my development machine need to stay on?',
-        a: 'To edit local files or run tests, the authorised machine must be powered on and reachable. Those operations can resume once it reconnects.',
+        q: 'Where is my workstation, and how do I pick a region?',
+        a: 'We currently offer the US, UK, Germany, Japan, and Malaysia. You are choosing where the device is placed, not where you are right now. Each region shows whether devices are available or out of stock; if a region has none, pick another.',
       },
       {
-        q: 'What happens when I close my browser?',
-        a: 'You can return to the same workstation. Whether a particular task continues in the background depends on the app and where the task runs.',
+        q: 'Do I need my own Claude or Gemini account?',
+        a: 'You can sign in with your own accounts. You keep the account and subscription, and usage depends on each service’s plan. If you don’t have a Claude membership yet, choose “Help me sign up” at checkout and we’ll help you start Pro, Max 5x, or Max 20x.',
       },
       {
-        q: 'How do AI accounts and subscriptions work?',
-        a: 'Sign in with your own Claude or Gemini account. Features and usage limits depend on your account and plan with each service.',
+        q: 'How is pricing calculated, and what is the difference between monthly and quarterly?',
+        a: 'The total has two parts: the device rental, and (if you choose sign-up help) the Claude membership. Rent the device monthly or quarterly, with 15% off quarterly. Memberships are monthly only and billed each month. The checkout page shows what you pay first; the final amount is the quote when you confirm your order.',
+      },
+      {
+        q: 'Can I control the workstation from my computer and my phone?',
+        a: 'Yes. Connect to the same workstation from a computer or a mobile device at any time. When you sign in from a different device, your AI apps and workflows are still there, so you can pick up where you left off.',
+      },
+      {
+        q: 'How do I have Claude work on projects on my own computer?',
+        a: 'Authorise and connect your development machine, then choose a project directory. The machine is bound only to your workstation, Claude can reach only the directory you chose, and you can disconnect at any time. To read or write files or run tests, the machine must be on and online; if it goes offline, that operation resumes once it reconnects.',
+      },
+      {
+        q: 'What happens to my tasks when I close the browser or leave?',
+        a: 'Your workstation is kept, so you return to the same screen and settings next time. Whether a particular task keeps running in the background depends on the app and where it runs.',
+      },
+      {
+        q: 'Are my data and network safe, and where is the service unavailable?',
+        a: 'Each workstation is used only by you and is never shared with other customers, and customers’ workstation networks are isolated from one another. KaiTai is currently unavailable in mainland China.',
       },
     ],
     more: 'Not ready yet? See what you can do first.',

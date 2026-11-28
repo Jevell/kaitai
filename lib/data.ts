@@ -23,7 +23,7 @@ export type RentalTerm = 'month' | 'quarter'
 export const RENTAL_MONTHS: Record<RentalTerm, number> = { month: 1, quarter: 3 }
 
 // 季度租用折扣（示例值，正式價格公布後在此調整）
-export const QUARTER_DISCOUNT = 0.9
+export const QUARTER_DISCOUNT = 0.85
 
 // 會員僅支援月度付費（示例價格，美元）
 export const CLAUDE_PLANS = [
