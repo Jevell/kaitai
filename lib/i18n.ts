@@ -192,6 +192,7 @@ const zh = {
       desc: '點選任一節點，看看工作站裡有什麼。',
       includes: '包含',
       appsHint: '各類應用，隨時接入工作站',
+  appsLabel: '可接入的應用',
       nodes: [
         {
           id: 'device',
@@ -662,6 +663,7 @@ const en: Dict = {
       desc: 'Select any node to see what’s inside your workstation.',
       includes: 'Includes',
       appsHint: 'Bring any app onto your workstation',
+  appsLabel: 'Works with',
       nodes: [
         {
           id: 'device',
