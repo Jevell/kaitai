@@ -23,12 +23,13 @@ export function ChooseWorkstation() {
     if (isAppId(appParam)) actions.setPreferredApp(appParam)
   }, [regionParam, appParam])
 
-  const selected = s.region
+  const selectedRegion = REGIONS.find((r) => r.id === s.region)
+  const selected = selectedRegion?.stock ? s.region : null
   const selectedName = regionName(selected, lang)
 
   function confirm() {
     if (!selected) {
-      setError(t.choose.pickRegion)
+      setError(selectedRegion ? t.home.pricing.noStock : t.choose.pickRegion)
       return
     }
     if (!s.user) {
@@ -55,6 +56,7 @@ export function ChooseWorkstation() {
                   className={cn(
                     'flex cursor-pointer items-center gap-3 rounded-xl border bg-card p-4 transition has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-primary/25',
                     active ? 'border-primary ring-1 ring-primary' : 'border-border hover:border-input',
+                    !r.stock && 'cursor-not-allowed opacity-60',
                   )}
                 >
                   <input
@@ -62,6 +64,7 @@ export function ChooseWorkstation() {
                     name="region"
                     value={r.id}
                     checked={active}
+                    disabled={!r.stock}
                     onChange={() => {
                       actions.setRegion(r.id)
                       setError('')
@@ -69,7 +72,13 @@ export function ChooseWorkstation() {
                     className="sr-only"
                   />
                   <MapPin className={cn('size-4', active ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
-                  <span className="flex-1 font-medium">{r.name[lang]}</span>
+                  <span className="flex flex-1 flex-col">
+                    <span className="font-medium">{r.name[lang]}</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <span className={cn('size-1.5 rounded-full', r.stock ? 'bg-emerald-500' : 'bg-muted-foreground/40')} />
+                      {r.stock ? t.pricing.available : t.pricing.soldOut}
+                    </span>
+                  </span>
                   <span className="font-mono text-xs text-muted-foreground">{r.code}</span>
                   {active && <Check className="size-4 text-primary" aria-hidden="true" />}
                 </label>
@@ -87,8 +96,8 @@ export function ChooseWorkstation() {
             <Row label={t.choose.network} value={selected ? t.choose.networkValue(selectedName) : '—'} />
             <div className="flex items-center justify-between gap-4 py-3">
               <dt className="text-muted-foreground">{t.choose.price}</dt>
-              <dd className="inline-flex h-7 items-center rounded-md border border-dashed border-input px-2.5 text-xs text-muted-foreground">
-                {t.pricing.blank}
+              <dd className="font-medium">
+                {selectedRegion?.stock ? `$${selectedRegion.monthly} ${t.home.pricing.perMonthShort}` : '—'}
               </dd>
             </div>
           </dl>
