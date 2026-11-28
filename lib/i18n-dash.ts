@@ -557,8 +557,8 @@ export const dashEn: DashDict = {
     connected: 'Connected',
     restarting: 'Device restarting',
     restartingDesc: 'This takes about 5–10 minutes and reconnects automatically.',
-    toolbar: { home: 'Home', shot: 'Screenshot', fullscreen: 'Fullscreen' },
-    tabs: { clipboard: 'Clipboard', coding: 'Coding', research: 'Research', video: 'Video', bridge: 'Bridge' },
+    toolbar: { home: 'Home', shot: 'Snap', fullscreen: 'Full' },
+    tabs: { clipboard: 'Clips', coding: 'Code', research: 'Lab', video: 'Video', bridge: 'Bridge' },
     common: {
       connect: 'Connect',
       disconnect: 'Disconnect',
