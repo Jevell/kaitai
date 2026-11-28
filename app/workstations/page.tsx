@@ -1,5 +1,5 @@
-import { Workstations } from '@/components/flow/workstations'
+import { DeviceView } from '@/components/console/device-view'
 
 export default function WorkstationsPage() {
-  return <Workstations />
+  return <DeviceView />
 }

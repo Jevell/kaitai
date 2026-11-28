@@ -1,3 +1,5 @@
+import { dashEn, dashZh } from './i18n-dash'
+
 export type Lang = 'zh' | 'en'
 
 const zh = {
@@ -597,6 +599,7 @@ const zh = {
     body: '開台目前未在中國大陸地區提供服務。',
     button: '查看服務地區',
   },
+  dash: dashZh,
   common: {
     loading: '載入中…',
     back: '返回',
@@ -1218,6 +1221,7 @@ const en: Dict = {
     body: 'KaiTai is currently unavailable in mainland China.',
     button: 'View service regions',
   },
+  dash: dashEn,
   common: {
     loading: 'Loading…',
     back: 'Back',
