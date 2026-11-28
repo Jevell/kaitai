@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { Languages, MonitorSmartphone } from 'lucide-react'
+import { Headset, Languages, MonitorSmartphone } from 'lucide-react'
 import { actions, useHydrated, useStore, useT } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { LogoMark } from './logo'
+
+const SUPPORT_HREF = process.env.NEXT_PUBLIC_SUPPORT_URL || 'mailto:support@kaitai.example'
 
 const pillLink =
   'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
@@ -61,6 +63,17 @@ export function SiteHeader() {
               {t.nav.signIn}
             </Link>
           )}
+          <a
+            href={SUPPORT_HREF}
+            target={SUPPORT_HREF.startsWith('http') ? '_blank' : undefined}
+            rel="noopener noreferrer"
+            className={cn(pillLink, 'border border-border bg-card px-4 text-foreground hover:bg-secondary')}
+          >
+            <Headset className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.nav.contact}</span>
+            <span className="sr-only sm:hidden">{t.nav.contact}</span>
+          </a>
+        </nav>
         </nav>
       </div>
     </header>

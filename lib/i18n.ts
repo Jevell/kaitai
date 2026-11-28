@@ -4,8 +4,9 @@ const zh = {
   brand: '開台 KaiTai',
   nav: {
     home: '回到首頁',
-    help: '幫助',
-    signIn: '登入',
+  help: '幫助',
+  contact: '聯絡客服',
+  signIn: '登入',
     signUp: '註冊',
     myWorkstations: '我的工作站',
     signOut: '登出',
@@ -530,8 +531,9 @@ const en: Dict = {
   brand: 'KaiTai',
   nav: {
     home: 'Back to home',
-    help: 'Help',
-    signIn: 'Sign in',
+  help: 'Help',
+  contact: 'Contact support',
+  signIn: 'Sign in',
     signUp: 'Sign up',
     myWorkstations: 'My workstations',
     signOut: 'Sign out',
