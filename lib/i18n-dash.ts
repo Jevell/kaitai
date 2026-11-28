@@ -215,7 +215,7 @@ export const dashZh = {
     },
     clipboard: {
       title: '剪貼簿',
-      desc: '把常用內容暫存在這裡，隨時一鍵傳到設備，也可以先留著之後再用。',
+      desc: '把常用內容暫存在這裡，隨時一鍵傳到設備，也可以先留著之後再用。或者直接使用本機複製貼上，同樣可以進行剪貼簿通訊。',
       placeholder: '輸入或貼上要暫存的內容',
       add: '加入剪貼簿',
       count: (n: number, max: number) => `已暫存 ${n} / ${max} 條`,
@@ -573,7 +573,7 @@ export const dashEn: DashDict = {
     },
     clipboard: {
       title: 'Clipboard',
-      desc: 'Keep snippets here, send them to the device in one tap, or save them for later.',
+      desc: 'Keep snippets here, send them to the device in one tap, or save them for later. You can also simply copy and paste on your own computer to exchange clipboard content.',
       placeholder: 'Type or paste something to keep',
       add: 'Add to clipboard',
       count: (n: number, max: number) => `${n} / ${max} saved`,
